@@ -100,3 +100,26 @@ Błąd - Tak się nie robi!
     jmp SKOCZ_TU
 ```
 ## Debugowanie
+W programach można użyć następujących komend, przy zapisywaniu są one ignorowane
+* #regs     - Wyświetla rejestry w fromacie Core{} regs = [reg0 reg1 reg2 reg3 ...]
+* #break    - Przerywanie
+* #ram      - Wyświetla wszystkie komórki ram
+* #ramslice[a:b] - Wyświetla komórki ram od a do b
+* #log <LOG> - Wyświetla customowy log, zastąpi wszystkie znaczniki odpowiednimi wartościami
+
+```
+#log Jestem customowym logiem i wyswietlam rejestry: {Regs}, I długość stosu: {stack_len}
+//Wyświetli w konsoli: Jestem customowym logiem i wyswietlam rejestry: {[0 0 0 0 0 0 0 0 0]}, I długość stosu: {0}
+```
+Możliwe znaczniki:
+* {regs}
+* {rom_stack}
+* {rom_stack_len}
+* {stack}
+* {stack_len}
+* {flags}
+* {rom}
+* {overflow}
+* {sign}
+* {zero}
+* {partity}
