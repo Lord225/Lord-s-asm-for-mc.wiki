@@ -60,11 +60,43 @@ const USE_VAL0
     mov VAL1, reg[1] //Po zbudowaniu: mov ram[0xFA], reg[2] (skopuj wartość z komórki pamięci 0xFA do rejestru 1)
 #endif
 ```
+Wartości mogą zawierać spacje:
+```
+const MOV mov reg[0b1101], ram[reg[0b1111]
+```
+
 ## Skoki
 Znaczniki skoków zaczynają się od ':' na przykład:
 ```
 :znacznik
 jmp znacznik //odwołanie do 'znacznik'
 ```
+Błąd - nie można definować dwa razy tego samego znacznika!
+```
+:CORE0 //Wykonaj na rdzeniu 1
+    :SKOCZ_TU
+    //Stuff w pętli
+    jmp SKOCZ_TU
 
- 
+    :SKOCZ_TU
+```
+Błąd - nie można definiować tego samego znacznika nawet na 2 rdzeniach (TODO)
+```
+:CORE0 //Wykonaj na rdzeniu 1
+    :SKOCZ_TU
+    //Stuff w pętli
+:CORE1
+    :SKOCZ_TU
+    //Stuff w pętli
+    jmp SKOCZ_TU
+```
+
+Błąd - Tak się nie robi!
+```
+:CORE0 //Wykonaj na rdzeniu 1
+    :SKOCZ_TU
+    //Stuff w pętli
+:CORE1
+    jmp SKOCZ_TU
+```
+## Debugowanie
