@@ -1,4 +1,4 @@
-# PRZYKŁADY KOMEND NA KOMENDACH Z ARCHITEKTURY ZCore
+# PRZYKŁADY SKŁADNI NA KOMENDACH Z ARCHITEKTURY ZCore
 KOMENDY DOSTĘPU DO PAMIĘCI NA TEJ ARCHITEKTURZE
 mov from, to    //Operacje na rejestrach/pamięci
 write from, to  //Wpis do pamięci (from - skąd odczytać, to do której komórki pamięci wpisać)
