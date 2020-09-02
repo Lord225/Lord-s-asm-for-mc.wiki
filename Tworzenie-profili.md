@@ -44,6 +44,7 @@ Zostanie ona potem wykorzystana przy emulacji
 }
 ```
 Te argumenty procesora zostaną potem połączone z komendami. Można im przypisywać stałe wartości (np numer operacji cu) lub łączyć je z argumentami.
-Nazwy powinny być zwięzłe, a kolejność występowania argumentów powinna zgadzać się z kolejnością w procesorze.
+Nazwy powinny być zwięzłe, a kolejność występowania argumentów musi zgadzać się z kolejnością w procesorze.
+
 
 
