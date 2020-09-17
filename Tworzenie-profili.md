@@ -1,6 +1,6 @@
 # JSON
 Budowa json'a:
-```json
+```
 {
    "CPU":{
         "Name": "NAZWA PROCESORA",
