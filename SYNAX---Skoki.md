@@ -36,7 +36,7 @@ Gdzie typem skoku mogą być:
 * jo  - jump overflow - skok jeżeli flaga overflow == true
 * jeo - jump equal overflow - skok jeżeli równe lub flaga overflow == true
 ect.
-```
+
 Zcore posiada też inne operacje warunkowe (kombinacje z `ret` i `int`)
 Przykład skoku warunkowego:
 ```cpp
