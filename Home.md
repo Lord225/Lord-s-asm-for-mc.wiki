@@ -44,14 +44,14 @@ KOD //KOMENTARZ
 ## Stałe
 W programach można definiować stałe, działają jak definicje z c++:
 ```
-const NAZWA_STALEJ <OPCJONALNA_WARTOSC>
+#define NAZWA_STALEJ <OPCJONALNA_WARTOSC>
 ```
 Jeżeli stałej została nadana wartość wszystkie następnie powtórzenia nazwy w programie zostaną zastąpione jej wartością
 Stała bez wartości może zostać używa przy używaniu #ifdef, #else i #endif pozwalają one na wyłączanie/wyłączanie fragmentów kodu pod warunkiem zdefiniowania stałej:
 ```cpp
-const VAL0 ram[0xAC]
-const VAL1 ram[0xFA]
-const USE_VAL0
+#define VAL0 ram[0xAC]
+#define VAL1 ram[0xFA]
+#define USE_VAL0
 
 :CORE0
 #ifdef USE_VAL0 //Jeżeli stała USE_VAL0 jest zdefiniowana użyj kodu niżej:
@@ -62,9 +62,27 @@ const USE_VAL0
 ```
 Wartości mogą zawierać spacje:
 ```
-const MOV mov reg[0b1101], ram[reg[0b1111]
+#define MOV mov reg[0b1101], ram[reg[0b1111]
 ```
+## Makra
+Makra działają podobnie stałych ale ich definicje mogą zawierać wiele linijek i mogą przyjmować parametry.
+Definicje otwiera się `#macro NAZWA_MAKRA(<PARAMETR1>,<PARAMETR2>, ...)` (Słowo #macro + nazwa + parametry w nawiasach)
+I zamyka się #endmacro
+Na przykład:
+```cpp
+//definicja makra o nazwie SWAP
+#macro SWAP(x, y)
+    //Smart swap rejestrów używając xor
+    xor reg[x], reg[y], reg[x]
+    xor reg[x], reg[y], reg[y]
+    xor reg[x], reg[y], reg[x]
+#endmacro //Koniec makra
 
+:CORE0
+   mov $0, reg[1]
+   mov $1, reg[2]
+   SWAP(1,2) //Wywyłaj makro, przy budowaniu ta linijka zostanie zastąpiona całym makrem z zastąpionymi parametrami
+```
 ## Skoki
 Znaczniki skoków zaczynają się od ':' na przykład:
 ```
