@@ -141,6 +141,24 @@ Możliwe znaczniki:
 * {sign}
 * {zero}
 * {partity}
+#ram wyświetli zawartość pamięci w postaci (W tym przypadku każda komórka została zainicjowana z wartością równą swojemu adresowi tzn ram[0] = 0, ram[1] = 1 ect):
+```
+Ram =
+ 0x00:   0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  ................
+ 0x10:  16  17  18  19  20   0   0   0   0   0   0   0   0   0   0   0  ................
+ 0x20:   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0  ................
+ ...
+```
+Blok z prawej strony (kropki) to reprezentacja wartości z pamięci w postaci ASCII
+"Hello World" Zaczynając od adresu 0 wyglądało by następująco:
+```
+Ram =
+ 0x00:  72 101 108 108 111  32  87 111 114 108 100   0   0   0   0   0  Hello World.....
+ 0x10:   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0  ................
+ 0x20:   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0  ................
+```
+Liczby o wartości poniżej 32 będą wyświetlane jako '.'
+
 ## Datablocki
 W programie można zdefiniować jakie dane mają się pojawić w pamięciprzed uruchomieniem procesora.
 Datablocki definiuje się następująco:
