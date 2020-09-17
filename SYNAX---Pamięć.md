@@ -3,10 +3,6 @@ KOMENDY DOSTĘPU DO PAMIĘCI NA TEJ ARCHITEKTURZE
 mov from, to    //Operacje na rejestrach/pamięci
 write from, to  //Wpis do pamięci (from - skąd odczytać, to do której komórki pamięci wpisać)
 read from, to   //Odczyt z pamięci (from - z której komórki pamięci odczytać, gdzie wpisać)
-
-PRZYKŁADY:
-Każdy przykład jest interpretowany w taki sam sposób (inny zapis)
-
 ### Wpis liczby 1 do rejestru 8
 ```
 mov $1, 8
