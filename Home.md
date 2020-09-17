@@ -141,3 +141,26 @@ Możliwe znaczniki:
 * {sign}
 * {zero}
 * {partity}
+## Datablocki
+W programie można zdefiniować jakie dane mają się pojawić w pamięciprzed uruchomieniem procesora.
+Datablocki definiuje się następująco:
+```
+#data ADRES_STARTOWY data1, data2, data3, data4, ...
+#data ADRES_STARTOWY "STRING"
+```
+Podanie wielu liczb sprawi że zostaną one wpisanie do kolejnych adresów w pamięci
+dla przykładu:
+```
+#data 0x00 1, 2, 3, 0xcc, 0xcc, 0xcc
+#data 0x10 "Hello World"
+```
+Sprawi że pamięć zostanie zainicjowana jako:
+```
+ 0x00:   1   2   3 204 204 204   0   0   0   0   0   0   0   0   0   0  ...ÌÌÌ..........
+ 0x10:  72 101 108 108 111  32  87 111 114 108 100   0   0   0   0   0  Hello World.....
+ 0x20:   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0  ................
+ 0x30:   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0  ................
+ 0x40:   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0  ................
+ 0x50:   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0  ................
+ ...
+```
