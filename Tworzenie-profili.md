@@ -100,7 +100,7 @@ komendy definiuje się z nazwą
 ```
 Każda komenda zawiera następujące atybuty:
 ```
-"mov const reg":{
+"Komenda1":{
     "name":"",
     "type":"",
     "subtype":"",
@@ -112,5 +112,104 @@ Każda komenda zawiera następujące atybuty:
     "bin":{}
 },
 ```
+# opisy atrybutów
 * name - nazwa komendy (Używana przy kompilacji, NIE MOŻE ZAWIERAĆ SPACJI, np: `mov`, `add`, `read`)
-* type - typ komendy 
+* type - typ komendy, dostępne: `mov`, `alu`, `JUMP`,`OTHER`
+* subtype - podtyp komendy, dostępne: `mov`, `alu_long`, `alu_long`, `jump_uncond`, `jump_cond`, `call_uncond`, `call_cond`, `OTHER`
+`type` i `subtype` używany jest do optymalizacji
+* emulator - nazwa odpowiadającej komendy w emulatorze (w klasie Core), zostanie z nią linkowana.
+* description - opis działania komendy
+* example - przykład użycia z '{}' zamiast argumentów np `mov ${}, reg[{}]`
+* args - opis argumentów
+* bin - sposób interpretacji przy kompilacji
+# args
+args zawiera specyfikacje argumentów, struktura:
+```
+"args":[
+    {
+        "type":"",
+        "name":""
+    },
+    {
+        "type":"",
+        "name":""
+    }
+],
+```
+argumenty podaje się jako listę, w której każda wartość zawiera atrybut `type` i `name`, gdzie typ zawiera się w typach argumentów (`const`,`reg`,`ram`,`ptr`,`adress` (te same argumenty co w `arguments sizes` (patrz parametrs))
+* const - stała wartość ($x)
+* reg   - rejestr (reg[x])
+* ram   - odwołanie do ramu (ram[x])
+* ptr   - wskaźnik na ram (ram[reg[x]])
+* adress - znacznik, adres rom
+`name` wyjątkowa dla listy argumentów nazwa. Używana potem w `bin` do nawigacji.
+Przykładowa lista argumentów:
+```
+"args":[
+    {
+        "type":"reg",
+        "name":"from"
+    },
+    {
+        "type":"ptr",
+        "name":"ptr"
+    }
+],
+```
+Co będzie oznaczało że komenda zawiera pierwszy argument typu reg i drugi typu ptr np:
+NAZWA reg[0], ram[reg[1]]
+# bin 
+`bin` to sposób tłumaczenia argumentów w asemblerze na argumenty w procesorze. Odwołują się do wartości podanych w `ARGUMENTS` (patrz wyżej) można przypisywać argumentom procesora wartości stałe albo podane argumenty:
+Dla przykładu gdy `ARGUMENTS` jest równe:
+```
+"ARGUMENTS":{
+    "CU":{
+        "size":4
+    },
+    "r2":{
+        "size":2
+    },
+    "r1":{
+        "size":2
+    },
+    "n1":{
+        "size":8
+    }
+},
+```
+(argumenty z PMMINI)
+i w naszej komendzie chcemy by "CU" = 1 i "r2" argumentowi pierwszemu (uznając że argument pierwszy ma przypisaną nazwę "arg1")
+```
+"bin":{
+    "CU":1,
+    "r2":"arg1"
+}
+```
+# Przykład komend:
+Wpis stałej do rejestru:
+```
+"mov const reg":{
+    "name":"mov",
+    "type":"mov",
+    "subtype":"mov",
+    "emulator":"mov_const_reg",
+    "description":"Write const to register",
+    "example":"mov {}, reg[{}]",
+
+    "args":[
+        {
+            "type":"const",
+            "name":"value"
+        },
+        {
+            "type":"reg",
+            "name":"to"
+        }
+    ],
+    "bin":{
+        "CU":1,
+        "r1":"to",
+        "n1":"value"
+    }
+},
+```
