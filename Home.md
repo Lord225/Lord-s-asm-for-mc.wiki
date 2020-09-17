@@ -72,17 +72,16 @@ mov reg[0], reg[1]
 //zostanie zastąpione na
 mov reg[10][0], reg[10][0] (błąd)
 ```
-Każde `#ifdef` trzeba zamknąć `#endif`
+Każde `#ifdef` trzeba zamknąć `#endif`.
 `#ifdef`, `#else`, `#endif` można zagnieżdżać ze sobą:
 ```cpp
 #ifdef DEBUG_0
+   //Ten fragment kodu zostanie użyty jeżeli DEBUG_0 jest zdefiniowany.
    #ifdef DEBUG_2
-      //DEBUG_2 zdefiniowane, DEBUG_0 zdefiniowane
-   #else 
-      //DEBUG_2 niezdefiniowane, DEBUG_0 zdefiniowane
+      //Ten fragment kodu zostanie użyty jeżeli DEBUG_0 jest zdefiniowany i DEBUG_2 jest zdefiniowany.
    #endif
-#else
-   //DEBUG_0 niezdefiniowane
+#else 
+   //Ten fragment kodu zostanie zignorowany jeżeli DEBUG_0 jest zdefiniowany.
 #endif
 ```
 ## Makra
