@@ -6,7 +6,7 @@ Budowa json'a:
         "Name": "NAZWA PROCESORA",
         "Architecture": "ARCHITEKTURA PROCESORA",
         "Author": "AUTOR",
-        "emulator":"NAZWA EMULATORA (.py)",
+        "emulator":"NAZWA EMULATORA",
         
         "_COMMENT_0:"Layout argumentów w procesorze",
         "ARGUMENTS":{}, 
