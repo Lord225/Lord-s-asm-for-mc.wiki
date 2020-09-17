@@ -72,6 +72,19 @@ mov reg[0], reg[1]
 //zostanie zastąpione na
 mov reg[10][0], reg[10][0] (błąd)
 ```
+Każde `#ifdef` trzeba zamknąć `#endif`
+`#ifdef`, `#else`, `#endif` można zagnieżdżać ze sobą:
+```cpp
+#ifdef DEBUG_0
+   #ifdef DEBUG_2
+      //DEBUG_2 zdefiniowane, DEBUG_0 zdefiniowane
+   #else 
+      //DEBUG_2 niezdefiniowane, DEBUG_0 zdefiniowane
+   #endif
+#else
+   //DEBUG_0 niezdefiniowane
+#endif
+```
 ## Makra
 Makra działają podobnie stałych ale ich definicje mogą zawierać wiele linijek i mogą przyjmować parametry.
 Definicje otwiera się `#macro NAZWA_MAKRA(<PARAMETR1>,<PARAMETR2>, ...)` (Słowo #macro + nazwa + parametry w nawiasach)
