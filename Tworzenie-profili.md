@@ -185,7 +185,7 @@ i w naszej komendzie chcemy by "CU" = 1 i "r2" argumentowi pierwszemu (uznając 
     "r2":"arg1"
 }
 ```
-# Przykład komend:
+# Przykłady komend:
 Wpis stałej do rejestru:
 ```
 "mov const reg":{
