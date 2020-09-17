@@ -5,12 +5,14 @@ Nazwa pliku z programem,
 Domyślnie Program.lor
 ## -a --action
 Tryb pracy programu:
-* build - zbuduj i emuluj program
-* compile - zbuduj i zapisz program jako plik binarny
-* refactor - zbuduj i zapisz plik używając **ludzkiego** języka
-* interprate - interpretuj i emuluj program linijka po linijce (wolne)
-* everything - zbuduj, zapisz jako plik binarny i emuluj program
-
+* build       - zbuduj i emuluj program
+* compile-dec - zbuduj i zapisz program w systemie dziesiętnym
+* compile-csv - zbuduj i zapisz program jako csv
+* compile-bin - zbuduj i zapisz program w systemie binarnym
+* compile-py  - zbuduj i zapisz program jako Pythona lista (TODO update do ogórasów)
+* refactor    - zbuduj i zapisz plik używając **ludzkiego** języka
+* interprate  - interpretuj i emuluj program linijka po linijce (wolne)
+* everything  - zbuduj, zapisz jako plik binarny i emuluj program
 Domyślnie: build
 ## -p --profile
 Podaj nazwę profilu procesora (pliku json) zawierającego definicje komend, link do emulatora i parametry procesora
