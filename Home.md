@@ -60,9 +60,17 @@ Stała bez wartości może zostać używa przy używaniu #ifdef, #else i #endif 
     mov VAL1, reg[1] //Po zbudowaniu: mov ram[0xFA], reg[2] (skopuj wartość z komórki pamięci 0xFA do rejestru 1)
 #endif
 ```
-Wartości mogą zawierać spacje:
-```
+Wartości mogą zawierać spacje
+```cpp
 #define MOV mov reg[0b1101], ram[reg[0b1111]
+```
+należy uważać z nazwnictwem:
+```cpp
+#define reg reg[10]
+//zastąpi wszystkie wystąpienia 'reg' na reg[10] np:
+mov reg[0], reg[1] 
+//zostanie zastąpione na
+mov reg[10][0], reg[10][0] (błąd)
 ```
 ## Makra
 Makra działają podobnie stałych ale ich definicje mogą zawierać wiele linijek i mogą przyjmować parametry.
@@ -82,6 +90,53 @@ Na przykład:
    mov $0, reg[1]
    mov $1, reg[2]
    SWAP(1,2) //Wywyłaj makro, przy budowaniu ta linijka zostanie zastąpiona całym makrem z zastąpionymi parametrami
+```
+Nie można odwoływać się do marka w makrze:
+```cpp
+#macro XD(x)
+X(x) //Nie zostanie wykryte jako marko
+#endmacro
+```
+Ale można do definicji:
+```cpp
+#define FIRST 0b01100111
+#macro OK(x)
+mov reg[x], ram[FIRST]
+#endmacro
+```
+Makro może nie posiadać argumentów:
+```cpp
+#define STACK_VALUE_REG 0
+#define STACK_COUNTER_REG 15
+#macro PUSH_STACK() //Włoży na stos wartość w rejestrze 0
+    mov reg[STACK_VALUE], ram[reg[STACK_COUNTER_REG]]
+    add $1, reg[STACK_COUNTER_REG]
+#ifdef DEBUG
+    je $15, reg[STACK_COUNTER_REG], ERROR //Skok, patrz niżej
+#endif
+#endmacro
+```
+Odwołanie do makra musi posiadać taką samą ilość argumentów:
+```cpp
+#macro MAKRO(x, y, z)
+    //some stuff
+#endmakro
+
+:CORE0
+    MAKRO(1) //Błąd
+    MAKRO(1,2,3,4) //Błąd
+    MAKRO(1,2,3) //Ok
+```
+Argumenty w makrze mogą posiadać dowolne wartości:
+```
+#macro CO(x)
+    mov x, reg[0]
+#endmacro
+
+:CORE0
+    CO(reg[0])      //rozwijane do mov reg[0], reg[0]
+    CO($0)          //rozwijane do mov $0, reg[0]
+    co(ram[reg[0]]) //rozwijane do mov ram[reg[0]], reg[0]
 ```
 ## Skoki
 Znaczniki skoków zaczynają się od ':' na przykład:
