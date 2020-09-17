@@ -43,7 +43,7 @@ KOD //KOMENTARZ
 ```
 ## Stałe
 W programach można definiować stałe, działają jak definicje z c++:
-```
+```cpp
 #define NAZWA_STALEJ <OPCJONALNA_WARTOSC>
 ```
 Jeżeli stałej została nadana wartość wszystkie następnie powtórzenia nazwy w programie zostaną zastąpione jej wartością
