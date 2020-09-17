@@ -31,8 +31,8 @@ np:
 ```cpp
 reg[0xF] // Rejestr 15
 ram[reg[0b111] // Wskaźnik na komórkę ramu w rejestrze 7
-0xFF // Wartość 255
-ram[0xCC] // Komórka pamięci numer 204
+$0xFF // Wartość 255
+ram[0xcc] // Komórka pamięci numer 204
 ```
 ## Komentarze
 Podwójny ukośnik:
