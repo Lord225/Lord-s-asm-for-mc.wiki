@@ -6,10 +6,14 @@ compile.py --arg1 arg2                Nie działa.
 ```
 `compile.py` przyjmuje następujące parametry:
 ## -f --file
-Nazwa pliku z programem, 
+Nazwa pliku z programem
+
+
 Domyślnie src/program.lor
 ## -o --outfile
 Nazwa pliku wynikowego. Jeżeli ma zostać zapisane w wielu plikach, na końcu zostanie dołączona informacja z którego rdzenia jest to kod na przykład `compiled_CORE0.txt` zamiast `compiled.txt`
+
+
 Domyślnie: compiled/compiled.txt
 ## -s --save
 format z jakim ma zostać zapisana binarka.
@@ -17,16 +21,22 @@ format z jakim ma zostać zapisana binarka.
 * raw - argumenty w systemie binarnym, wyrównane do co czwartego bitu tzn `0000 0000 0000`
 * bin - argumenty w systemie binarnym, wyrównane do argumentów
 * py  - surowy zapis pythona
+
+
 Domyślnie: None (Nie wykona zapisu)
 ## -c --comments
 Jeżeli plik ma zostać zapisany, czy na końcu każdej linijki mają być załączone komentarze z komendami assemblera.
 Na przykład:
 ```0000 0000 0000 0000 | mov 0, reg[0]```
+
+
 Domyślnie: false
 ## -r --run
 Czy program ma zostać zemulowany
 ## --logs
 Czy emulator ma pokazywać w konsoli wszystkie komendy i skoki.
+
+
 Domyślnie: false
 ## -i --info
 Poziom ostrzeżeń emulatora (przepełnienia, nielegalne ruchy, błędy ect)
@@ -34,12 +44,16 @@ Poziom ostrzeżeń emulatora (przepełnienia, nielegalne ruchy, błędy ect)
 * errors - tylko błędy
 * both - błędy i ostrzeżenia
 * None - nic
+
+
 Domyślnie: None
 ## --onerror
 Akcja przy napotkaniu błędu
 * interupt - Wyświetli ładny błąd i będzie czekać na input z klawiatury
 * abort    - Wyświetli ładny błąd i zakończy skrypt
 * None     - Wyrzuci brzydki pythonowy błąd
+
+
 Domyślnie: abort
 ## --offset
 Ustawienia ważne przy budowaniu, kompilator przesunie adresy programu o daną wartość, dzięki temu program nie musi zaczynać się od linijki 0
@@ -70,6 +84,7 @@ compiled.txt po `python compile.py --file src/program.lor --offset 10 --onefile`
 13.    KOMENDA
 ```
 
+Domyślnie: 0
 ## --const NAZWA
 Zdefiniuj stałą, zostanie ona dodana do stałych i uwzględniona przy budowaniu
 
