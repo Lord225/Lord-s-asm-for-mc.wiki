@@ -13,16 +13,13 @@ NAZWA arg1, arg2, arg3
 ```
 ## Argumenty
 
-Program na razie rozpoznaje 4 typy argumentów:
-* Liczby ('stałe') - rozpoczynające się od dolara (np $0, $1, $2)
+Domyślnie istnieją 5 typy argumentów 
+* Liczby ('stałe') - sama wartość (np 0, 69, 0xFF)
 * Rejestry - sama liczba lub z przedrostkiem 'reg[]' (np 0 (rejestr 0), reg[10] (rejestr 10))
 * Adresy pamięci - przedrostek 'ram' (np ram[10], ram[20])
+* Pośredni adres pamięci - 'ram[reg[]]' (np ram[reg[0]], ram[reg[1]])
 * Znaczniki - odnośnik do odpowiedniej linijki programu
 
-Adresy pamięci można zagnieżdżać z rejestrami: 
-```
-ram[reg[x]]
-```
 Wszystkie liczby można podawać w 3 formach:
 * DEC - bez przedrostka przed liczbą
 * HEX - z '0x' przed liczbą
@@ -35,7 +32,7 @@ $0xFF // Wartość 255
 ram[0xcc] // Komórka pamięci numer 204
 ```
 ## Komentarze
-Podwójny ukośnik:
+Komentarze to podwójne ukośniki:
 ```cpp
 //KOMENTARZ
 KOD //KOMENTARZ
@@ -90,7 +87,7 @@ Definicje otwiera się `#macro NAZWA_MAKRA(<PARAMETR1>,<PARAMETR2>, ...)` (Słow
 I zamyka się #endmacro
 Na przykład:
 ```cpp
-//definicja makra o nazwie SWAP
+//definicja makra o nazwie SWAP i argumentach x i y
 #macro SWAP(x, y)
     //Smart swap rejestrów używając xor
     xor reg[x], reg[y], reg[x]
@@ -101,8 +98,15 @@ Na przykład:
 :CORE0
    mov $0, reg[1]
    mov $1, reg[2]
-   SWAP(1,2) //Wywyłaj makro, przy budowaniu ta linijka zostanie zastąpiona całym makrem z zastąpionymi parametrami
+   SWAP(1,2) //'Wywołaj' makro
 ```
+Po zbudowaniu:
+:CORE0
+   mov $0, reg[1]
+   mov $1, reg[2]
+   xor reg[1], reg[2], reg[1]
+   xor reg[1], reg[2], reg[2]
+   xor reg[1], reg[2], reg[1]
 Nie można odwoływać się do marka w makrze:
 ```cpp
 #macro XD(x)
