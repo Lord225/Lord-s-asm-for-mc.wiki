@@ -81,6 +81,8 @@ W pliku `settings.ini` znajdują się wszystkie ustawienia programu, w tym warto
 
 # Przykłady
 Prawdopodobnie będziesz chciał to uruchomić w jeden z następujących sposobów:
+
+
 Uruchom i zapisz.
 ```
 python compile.py --run --comments --save bin 
