@@ -97,14 +97,14 @@ Na przykład:
 #endmacro //Koniec makra
 
 :CORE0
-   mov $0, reg[1]
-   mov $1, reg[2]
+   mov 0, reg[1]
+   mov 1, reg[2]
    SWAP(1,2) //'Wywołaj' makro
 ```
 Po zbudowaniu:
 :CORE0
-   mov $0, reg[1]
-   mov $1, reg[2]
+   mov 0, reg[1]
+   mov 1, reg[2]
    xor reg[1], reg[2], reg[1]
    xor reg[1], reg[2], reg[2]
    xor reg[1], reg[2], reg[1]
@@ -152,7 +152,7 @@ Argumenty w makrze mogą posiadać dowolne wartości:
 
 :CORE0
     CO(reg[0])      //rozwijane do mov reg[0], reg[0]
-    CO($0)          //rozwijane do mov $0, reg[0]
+    CO(0)          //rozwijane do mov $0, reg[0]
     co(ram[reg[0]]) //rozwijane do mov ram[reg[0]], reg[0]
 ```
 ## Skoki
