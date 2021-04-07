@@ -3,23 +3,26 @@ Plik `main.py` przyjmuje następujące argumenty:
 ## -f --file
 Nazwa pliku z programem, 
 Domyślnie Program.lor
-## -a --action
-Tryb pracy programu:
-* build       - zbuduj i emuluj program
-* compile-dec - zbuduj i zapisz program w systemie dziesiętnym
-* compile-csv - zbuduj i zapisz program jako csv
-* compile-bin - zbuduj i zapisz program w systemie binarnym
-* compile-py  - zbuduj i zapisz program jako Pythona lista (TODO update do ogórasów)
-* refactor    - zbuduj i zapisz plik używając **ludzkiego** języka
-* interprate  - interpretuj i emuluj program linijka po linijce (wolne)
-* everything  - zbuduj, zapisz jako plik binarny i emuluj program
-Domyślnie: build
-## -p --profile
-Podaj nazwę profilu procesora (pliku json) zawierającego definicje komend, link do emulatora i parametry procesora
-Domyślnie "None" (Trzeba zawsze podać)
+## -s --save
+format z jakim ma zostać zapisana binarka.
+* dec - argumenty zarówno w systemie dziesiętnym jak i dwójkowym
+* raw - argumenty w systemie binarnym, wyrównane do co czwartego bitu tzn `0000 0000 0000`
+* bin - argumenty w systemie binarnym, wyrównane do argumentów
+* py  - surowy zapis pythona
+Domyślnie: None (Nie wykona zapisu)
+## -c --comments
+Jeżeli plik ma zostać zapisany, czy na końcu każdej linijki mają być załączone komentarze z komendami assemblera.
+Na przykład:
+```0000 0000 0000 0000 | mov 0, reg[0]```
+Domyślnie: false
+## -r --run
+Czy program ma zostać zemulowany
 ## -o --outfile
-Nazwa pliku wynikowego
-Domyślnie: Binary.txt
+Nazwa pliku wynikowego. Jeżeli ma zostać zapisane w wielu plikach, na końcu zostanie dołączona informacja z którego rdzenia jest to kod na przykład `compiled_CORE0.txt` zamiast `compiled.txt`
+Domyślnie: compiled.txt
+## --logs
+Czy emulator ma pokazywać w konsoli wszystkie komendy i skoki.
+Domyślnie: false
 ## -i --info
 Poziom ostrzeżeń emulatora (przepełnienia, nielegalne ruchy, błędy ect)
 * warnings - tylko ostrzeżenia
@@ -46,7 +49,7 @@ Program.lor:
 3.    jmp skocz_tu
 4.    KOMENDA
 ```
-Compiled.txt po `main.py -file Program.lor -action refactor -offset 0
+Compiled.txt po `main.py -file Program.lor --offset 0
 ```
    :CORE0
 0.    KOMENDA
@@ -54,7 +57,7 @@ Compiled.txt po `main.py -file Program.lor -action refactor -offset 0
 2.    jmp 1
 3.    KOMENDA
 ```
-Compiled.txt po `main.py -file Program.lor -action refactor -offset 10
+Compiled.txt po `main.py -file Program.lor --offset 10
 ```
    :CORE0
 10.    KOMENDA
@@ -62,15 +65,12 @@ Compiled.txt po `main.py -file Program.lor -action refactor -offset 10
 12.    jmp 11
 13.    KOMENDA
 ```
-## -l --logmode
-Tryb wyświetlania komend podczas emulacji
-* short - Proste, krótkie powiadomienia
-* long  - Pełne, ładne komendy
-* None  - Nie wyświetlaj nic
-Domyślnie: None
 ## -s --speed
 Ogranicz prędkość emulacji (podawana w hz), podanie -1 oznacza maksymalną możliwą prędkość
 Domyślnie: -1
 ## --const NAZWA
 Zdefiniuj stałą, zostanie ona dodana do stałych i uwzględniona przy budowaniu
 
+## -p --profile
+Podaj nazwę profilu procesora (pliku json) zawierającego definicje komend, link do emulatora i parametry procesora
+Domyślnie "None" (Trzeba zawsze podać)
