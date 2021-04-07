@@ -78,3 +78,23 @@ Podaj nazwę profilu procesora (pliku json) zawierającego definicje komend, lin
 Domyślnie "None" (Trzeba zawsze podać)
 # settings.ini
 W pliku `settings.ini` znajdują się wszystkie ustawienia programu, w tym wartości domyślne i parametry ArgParsera. Można ustawić inne domyślnie ustawienia aby nie zmieniać go za każdym razem z użyciem argumentów. 
+
+# Przykłady
+Prawdopodobnie będziesz chciał to uruchomić w jeden z następujących sposobów:
+Uruchom i zapisz.
+```
+python compile.py --run --comments --save bin 
+```
+Uruchom ze wszystkimi narzędziami do debugowwania
+```
+python compile.py --run --const DEBUG --logs
+```
+Skompiluj inny plik niż domylśny, zapisz z inną nazwą
+```
+python compile.py --file src/nazwa_pliku.lor --outfile compiled/output.txt --save bin
+```
+Zapisz jako pythonowy dict
+```
+python compile.py --save py --onefile
+```
+
