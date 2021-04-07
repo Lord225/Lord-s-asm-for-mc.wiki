@@ -2,7 +2,10 @@
 Plik `compile.py` przyjmuje następujące argumenty:
 ## -f --file
 Nazwa pliku z programem, 
-Domyślnie Program.lor
+Domyślnie src/program.lor
+## -o --outfile
+Nazwa pliku wynikowego. Jeżeli ma zostać zapisane w wielu plikach, na końcu zostanie dołączona informacja z którego rdzenia jest to kod na przykład `compiled_CORE0.txt` zamiast `compiled.txt`
+Domyślnie: compiled/compiled.txt
 ## -s --save
 format z jakim ma zostać zapisana binarka.
 * dec - argumenty zarówno w systemie dziesiętnym jak i dwójkowym
@@ -17,9 +20,6 @@ Na przykład:
 Domyślnie: false
 ## -r --run
 Czy program ma zostać zemulowany
-## -o --outfile
-Nazwa pliku wynikowego. Jeżeli ma zostać zapisane w wielu plikach, na końcu zostanie dołączona informacja z którego rdzenia jest to kod na przykład `compiled_CORE0.txt` zamiast `compiled.txt`
-Domyślnie: compiled.txt
 ## --logs
 Czy emulator ma pokazywać w konsoli wszystkie komendy i skoki.
 Domyślnie: false
