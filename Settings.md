@@ -1,5 +1,10 @@
 # ArgParser
-Plik `compile.py` przyjmuje następujące argumenty:
+Aby uruchomić plik z argParserem należy uruchomić przez pythona.
+```
+python compile.py --arg1 --arg2       Działa.
+compile.py --arg1 arg2                Nie działa.
+```
+`compile.py` przyjmuje następujące parametry:
 ## -f --file
 Nazwa pliku z programem, 
 Domyślnie src/program.lor
