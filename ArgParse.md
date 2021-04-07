@@ -1,5 +1,5 @@
 # ArgParser
-Plik `main.py` przyjmuje następujące argumenty:
+Plik `compile.py` przyjmuje następujące argumenty:
 ## -f --file
 Nazwa pliku z programem, 
 Domyślnie Program.lor
