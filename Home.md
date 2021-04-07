@@ -6,11 +6,12 @@ Główne funkcje:
 * Proste debugowanie
 
 # Budowa języka:
-## synax komend
+## Synax komend
 Komendy zapisuje się podając w oddzielnych linijkach pierw ich nazwę i po przecinku argumenty:
 ```
 NAZWA arg1, arg2, arg3 
 ```
+Każdy procesor definiuje swoje komendy, dlatego w zależności od architektury komendy mogą zachowywać się różnie (lub przyjmować argumenty w innej kolejności/inaczej je interpretować)
 ## Argumenty
 
 Domyślnie istnieją 5 typy argumentów 
