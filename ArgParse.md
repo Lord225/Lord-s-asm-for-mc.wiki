@@ -30,13 +30,13 @@ Poziom ostrzeżeń emulatora (przepełnienia, nielegalne ruchy, błędy ect)
 * both - błędy i ostrzeżenia
 * None - nic
 Domyślnie: None
-## -e --onerror
+## --onerror
 Akcja przy napotkaniu błędu
 * interupt - Wyświetli ładny błąd i będzie czekać na input z klawiatury
 * abort    - Wyświetli ładny błąd i zakończy skrypt
 * None     - Wyrzuci brzydki pythonowy błąd
 Domyślnie: abort
-## -o --offset
+## --offset
 Ustawienia ważne przy budowaniu, kompilator przesunie adresy programu o daną wartość, dzięki temu program nie musi zaczynać się od linijki 0
 Dla przykładu
 Program.lor:
@@ -65,12 +65,10 @@ Compiled.txt po `main.py -file Program.lor --offset 10
 12.    jmp 11
 13.    KOMENDA
 ```
-## -s --speed
-Ogranicz prędkość emulacji (podawana w hz), podanie -1 oznacza maksymalną możliwą prędkość
-Domyślnie: -1
+
 ## --const NAZWA
 Zdefiniuj stałą, zostanie ona dodana do stałych i uwzględniona przy budowaniu
 
-## -p --profile
+## --profile
 Podaj nazwę profilu procesora (pliku json) zawierającego definicje komend, link do emulatora i parametry procesora
 Domyślnie "None" (Trzeba zawsze podać)
