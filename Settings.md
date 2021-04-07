@@ -72,3 +72,5 @@ Zdefiniuj stałą, zostanie ona dodana do stałych i uwzględniona przy budowani
 ## --profile
 Podaj nazwę profilu procesora (pliku json) zawierającego definicje komend, link do emulatora i parametry procesora
 Domyślnie "None" (Trzeba zawsze podać)
+# settings.ini
+W pliku `settings.ini` znajdują się wszystkie ustawienia programu, w tym wartości domyślne i parametry ArgParsera. Można ustawić inne domyślnie ustawienia aby nie zmieniać go za każdym razem z użyciem argumentów. 
