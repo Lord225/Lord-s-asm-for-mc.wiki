@@ -23,16 +23,16 @@ mov reg[0], ram[reg[1]]
 ## Argumenty
 
 Domyślnie istnieją 5 typy argumentów 
-* Liczby ('stałe') - sama wartość (np 0, 69, 0xFF)
-* Rejestry - sama liczba lub z przedrostkiem 'reg[]' (np 0 (rejestr 0), reg[10] (rejestr 10))
-* Adresy pamięci - przedrostek 'ram' (np ram[10], ram[20])
-* Pośredni adres pamięci - 'ram[reg[]]' (np ram[reg[0]], ram[reg[1]])
-* Znaczniki - odnośnik do odpowiedniej linijki programu
+* Liczby ('stałe') - sama wartość (np `0`, `69`, `0xFF`)
+* Rejestry - przedrostek `reg` (`reg[10]` (rejestr 10))
+* Adresy pamięci - przedrostek `ram` (np `ram[10]`, `ram[20]`)
+* Pośredni adres pamięci - `ram[reg[]]` (np `ram[reg[0]]`, `ram[reg[1]]`)
+* Znaczniki - odnośnik do odpowiedniej linijki programu, bez dwukropków, sama nazwa np `SKOCZ_TU`, `OUTER_LABEL`
 
 Wszystkie liczby można podawać w 3 formach:
-* DEC - bez przedrostka przed liczbą
-* HEX - z '0x' przed liczbą
-* BIN - z '0b' przed liczbą
+* DEC - bez przedrostka przed liczbą - (np `10` liczba 10)
+* HEX - z `0x` przed liczbą - (np `0xFF` liczba 255)
+* BIN - z `0b` przed liczbą - (np `0b1100` liczba 12)
 np:
 ```cpp
 reg[0xF] // Rejestr 15
