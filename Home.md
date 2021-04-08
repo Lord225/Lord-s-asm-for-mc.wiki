@@ -137,9 +137,9 @@ Makro może nie posiadać argumentów:
 #define STACK_COUNTER_REG 15
 #macro PUSH_STACK() //Włoży na stos wartość w rejestrze 0
     mov reg[STACK_VALUE], ram[reg[STACK_COUNTER_REG]]
-    add $1, reg[STACK_COUNTER_REG]
+    add 1, reg[STACK_COUNTER_REG]
 #ifdef DEBUG
-    je $15, reg[STACK_COUNTER_REG], ERROR //Skok, patrz niżej
+    je 15, reg[STACK_COUNTER_REG], ERROR //softwereowy safe-check dla stosu. Skok jeżeli stack overflow (tylko w DEBUG)
 #endif
 #endmacro
 ```
@@ -162,7 +162,7 @@ Argumenty w makrze mogą posiadać dowolne wartości:
 
 :CORE0
     CO(reg[0])      //rozwijane do mov reg[0], reg[0]
-    CO(0)          //rozwijane do mov $0, reg[0]
+    CO(0)          //rozwijane do mov 0, reg[0]
     co(ram[reg[0]]) //rozwijane do mov ram[reg[0]], reg[0]
 ```
 ## Skoki
