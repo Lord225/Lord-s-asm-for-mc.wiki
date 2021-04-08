@@ -9,7 +9,7 @@ Przykładową ścieżką może być
 ```
 C:\Users\Lord225\.vscode\extensions
 ```
-Po ponownym uruchomieniu VS Code program powinien wykrywać pliki `.lor` jako rozszerzenie assemblera.
+Po ponownym uruchomieniu VS Code program powinien wykrywać pliki `.lor` jako rozszerzenie customowego assemblera.
 
 **Uwaga!** Wtyczka może nie działać ze wszystkimi motywami. Polecam sprawdzić z którym motywem będzie wyglądała najlepiej. Z motywem domyślnym wygląda następująco
 
