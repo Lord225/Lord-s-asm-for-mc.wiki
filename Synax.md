@@ -50,7 +50,7 @@ To samo tyczy się argumentów:
 add reg[], reg[]
 sub reg[], reg[]
 ```
-
+Komedy są szukane według tej zasady. Więc błąd 'cannot match' oznacza że nie występuje określona kombinacja nazwy i argumentów w definicji procesora.
 ## Komentarze
 Komentarze to podwójne ukośniki:
 ```cpp
