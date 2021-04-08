@@ -11,7 +11,7 @@ C:\Users\Lord225\.vscode\extensions
 ```
 Po ponownym uruchomieniu VS Code program powinien wykrywać pliki `.lor` jako rozszerzenie assemblera.
 
-*Uwaga!* Wtyczka może nie działać ze wszystkimi motywami. Polecam sprawdzić z którym motywem będzie wyglądała najlepiej
+**Uwaga!** Wtyczka może nie działać ze wszystkimi motywami. Polecam sprawdzić z którym motywem będzie wyglądała najlepiej
 
 
 ![Przykładowe działanie](https://cdn.discordapp.com/attachments/758322816448987147/829633208357748736/Zrzut_ekranu_2021-04-08_102544.jpg)
