@@ -91,5 +91,23 @@ Zdefiniuj stałą, zostanie ona dodana do stałych i uwzględniona przy budowani
 ## --profile
 Podaj nazwę profilu procesora (pliku json) zawierającego definicje komend, link do emulatora i parametry procesora
 Domyślnie "None" (Trzeba zawsze podać)
+
 # settings.ini
 W pliku `settings.ini` znajdują się wszystkie ustawienia programu, w tym wartości domyślne i parametry ArgParsera. Można ustawić inne domyślnie ustawienia aby nie zmieniać go za każdym razem z użyciem argumentów. 
+
+# Settings header
+Pierwsza linijka w pliku z kodem może zawierać ustawienia charakterystyczne tylko dla danego pliku np profil, szybkość symulacji ect.
+
+Zapisuje się w kwadratowych nawiasach, kolejne ustawienia oddziela się przecinkami np
+Uruchamiaj zawsze z profilem pmmini_profile.json
+```
+[PROFILE pmmini_profile.json]
+```
+Uruchamiaj zawsze z profilem pmmini_profile.json i prędkością 3.3
+```
+[PROFILE pmmini_profile.json, SPEED 3.3]
+```
+
+# Priorytety ustawień
+Większość ustawień ma następujące priorytety
+ArgParser > Header > Settings > Default
