@@ -33,6 +33,5 @@ Sposoby uruchamiania, ustawienia są opisane [tutaj](https://github.com/Lord225/
 
 # [Instalacja Wtyczki](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Synax-Highlight-(VS-Code-Install))
 Instalacja wtyczki do rozszerzenia `.lor` jest opisana [tutaj](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Synax-Highlight-(VS-Code-Install))
-https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Tworzenie-profili
 # [Tworzenie Profili](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Tworzenie-profili)
 Struktura plików `.json` i emulatorów jest opisana [tutaj](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Tworzenie-profili)
