@@ -35,6 +35,22 @@ ram[reg[0b111] // Wskaźnik na komórkę ramu w rejestrze 7
 0xFF // Wartość 255
 ram[0xcc] // Komórka pamięci numer 204
 ```
+Wszystkie komendy są rozpoznawane według ich nazwy i typów argumentów. Nie można zdefiniować dwóch takich samych komend (zawierających takie same argumenty i nazwy)
+
+Przykładowo program może zawierać wiele różnych wersji komendy `mov` tak długo jak każda z tych komend posiada różne typy argumentów:
+```
+//Trzy różne komendy posiadające takie same nazwy
+mov val, reg[]
+mov reg[], reg[]
+mov ram[reg[]], reg[]
+```
+To samo tyczy się argumentów:
+```
+//Takie same argumenty, różne nazwy
+add reg[], reg[]
+sub reg[], reg[]
+```
+
 ## Komentarze
 Komentarze to podwójne ukośniki:
 ```cpp
