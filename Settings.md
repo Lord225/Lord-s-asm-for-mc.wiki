@@ -5,6 +5,9 @@ python compile.py --arg1 --arg2       Działa.
 compile.py --arg1 arg2                Nie działa.
 ```
 `compile.py` przyjmuje następujące parametry:
+## -h --help
+Pokaże szybką ściągę
+
 ## -f --file
 Nazwa pliku z programem
 
