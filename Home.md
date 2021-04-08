@@ -6,7 +6,7 @@ Główne funkcje:
 * Proste debugowanie
 
 # Składnia
-Składnia kompilowana przez program jest opisana tutaj
+Składnia kompilowana przez program jest opisana [tutaj](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Synax)
 
 # Przykłady
 Prawdopodobnie będziesz chciał to uruchomić w jeden z następujących sposobów:
