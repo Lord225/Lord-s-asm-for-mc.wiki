@@ -5,20 +5,8 @@ Główne funkcje:
 * Budowanie i kompilacja do binarki
 * Proste debugowanie
 
-# [Składnia](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Synax)
-Składnia kompilowana przez program jest opisana [tutaj](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Synax)
-
-# [Ustawienia](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Settings)
-Sposoby uruchamiania, ustawienia są opisane [tutaj](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Settings)
-
-# [Instalacja Wtyczki](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Synax-Highlight-(VS-Code-Install))
-Instalacja wtyczki do rozszerzenia `.lor` jest opisana [tutaj](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Synax-Highlight-(VS-Code-Install))
-https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Tworzenie-profili
-# [Tworzenie Profili](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Tworzenie-profili)
-Struktura plików `.json` i emulatorów jest opisana [tutaj](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Tworzenie-profili)
-# Przykłady
+# Przykłady Uruchomienia
 Prawdopodobnie będziesz chciał to uruchomić w jeden z następujących sposobów:
-
 
 Uruchom i zapisz.
 ```
@@ -36,3 +24,15 @@ Zapisz jako pythonowy dict
 ```
 python compile.py --save py --onefile
 ```
+
+# [Składnia](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Synax)
+Składnia kompilowana przez program jest opisana [tutaj](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Synax)
+
+# [Ustawienia](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Settings)
+Sposoby uruchamiania, ustawienia są opisane [tutaj](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Settings)
+
+# [Instalacja Wtyczki](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Synax-Highlight-(VS-Code-Install))
+Instalacja wtyczki do rozszerzenia `.lor` jest opisana [tutaj](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Synax-Highlight-(VS-Code-Install))
+https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Tworzenie-profili
+# [Tworzenie Profili](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Tworzenie-profili)
+Struktura plików `.json` i emulatorów jest opisana [tutaj](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Tworzenie-profili)
