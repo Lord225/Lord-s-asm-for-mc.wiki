@@ -95,7 +95,7 @@ Każde `#ifdef` trzeba zamknąć `#endif`.
 #ifdef DEBUG_0
    //Ten fragment kodu zostanie użyty jeżeli DEBUG_0 jest zdefiniowany.
    #ifdef DEBUG_2
-      //Ten fragment kodu zostanie użyty jeżeli DEBUG_0 jest zdefiniowany i DEBUG_2 jest zdefiniowany.
+      //Ten fragment kodu zostanie użyty jeżeli DEBUG_0 i DEBUG_2 jest zdefiniowany.
    #endif
 #else 
    //Ten fragment kodu zostanie zignorowany jeżeli DEBUG_0 jest zdefiniowany.
@@ -142,13 +142,13 @@ mov reg[x], ram[FIRST]
 ```
 Makro może nie posiadać argumentów:
 ```cpp
-#define STACK_VALUE_REG 0
-#define STACK_COUNTER_REG 15
+#define TO_PUSH_REG 0
+#define STACK_PTR 15
 #macro PUSH_STACK() //Włoży na stos wartość w rejestrze 0
-    mov reg[STACK_VALUE], ram[reg[STACK_COUNTER_REG]]
-    add 1, reg[STACK_COUNTER_REG]
+    mov reg[TO_PUSH_REG ], ram[reg[STACK_PTR]]
+    add 1, reg[STACK_PTR]
 #ifdef DEBUG
-    je 15, reg[STACK_COUNTER_REG], ERROR //softwereowy safe-check dla stosu. Skok jeżeli stack overflow (tylko w DEBUG)
+    je 15, reg[STACK_PTR], ERROR //softwereowy safe-check dla stosu. Skok jeżeli stack overflow (tylko w DEBUG)
 #endif
 #endmacro
 ```
