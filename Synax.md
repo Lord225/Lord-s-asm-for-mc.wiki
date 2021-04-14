@@ -58,6 +58,19 @@ Komentarze to podwójne ukośniki:
 KOD //KOMENTARZ
 //KOMENTARZ KOMENTARZ
 ```
+## Struktura Programu
+Podstawowa struktura programu wygląda następująco:
+```
+[PROFILE profile_name.json]
+
+:CORE0
+[...]
+:CORE1
+[...]
+```
+Pierwsza linijka to ustawienia charakterystyczne dla pliku. Więcej o tym w zakładce USTAWIENIA.
+
+Następnie należy zaznaczyć punkt wejścia dla każdego podprogramu/rdzenia (poprzez odpowiedni znacznik poprzedzony ':'). Dalej programista ma wolną rękę. 
 ## Stałe
 W programach można definiować stałe, działają jak definicje z c++:
 ```cpp
