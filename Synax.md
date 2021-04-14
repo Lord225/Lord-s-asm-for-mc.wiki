@@ -68,7 +68,7 @@ Podstawowa struktura programu wygląda następująco:
 :CORE1
 [...]
 ```
-Pierwsza linijka to ustawienia charakterystyczne dla pliku. Więcej o tym w zakładce USTAWIENIA.
+Pierwsza linijka to ustawienia charakterystyczne dla pliku ale zazwyczaj podaje się tam nazwę profilu architektury dla którego został stworzony program. Więcej o tym w zakładce USTAWIENIA.
 
 Następnie należy zaznaczyć punkt wejścia dla każdego podprogramu/rdzenia (poprzez odpowiedni znacznik poprzedzony ':'). Dalej programista ma wolną rękę. 
 ## Stałe
