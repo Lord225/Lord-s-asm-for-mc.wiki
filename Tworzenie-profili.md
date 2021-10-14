@@ -203,7 +203,7 @@ Możliwe wartości:
     }
 }
 ```
-Skok warunkowy
+### Skok warunkowy
 ```jsonc
 "jump greater reg":{
     "pattern":"jg reg[{arg1}], reg[{arg2}], {arg3}", // matchuje przykładowo jg reg[1], reg[2], MY_LABEL
@@ -225,4 +225,3 @@ Skok warunkowy
     }
 }
 ```
-`
