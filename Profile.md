@@ -9,6 +9,7 @@ Struktura profilu wygląda następująco
         "emulator":"", // Plik z emulatorem (bez rozszerzenia)
         
         "ARGUMENTS":{"variants":{}}, // Budowa romu z jego wariantami (patrz niżej)
+        "ADRESSING":{},
 
         "DEFINES":[], // Definicje dodawane do programu
         "KEYWORDS": [], // Oczekiwane punkty wejściowe
