@@ -171,4 +171,26 @@ Możliwe wartości:
 * str  - Zostanie ustawione na wartość argumentu podanego w ciągu znaków
 * dict - Inne specjalistyczne funkcje do przetrwania argumentów. 
 
-
+## Przykładowa definicja komendy
+### Wpis do rejestru
+```jsonc
+"mov imm reg":
+{
+    "pattern":"mov {arg1}, reg[{arg2}]",  // match'uje komendy takie jak: mov 1, reg[1] lub mov 100 , reg [ 3 ]
+    "emulator":"mov_imm_reg", // Określa że ta komenda w emulatorze nazywa się `mov_imm_reg`
+    "command_cost":2,   // Jest to długa komenda trwająca 2 ticki
+    "command_layout": "long", // Posiada 'długi' layout zawierający pola `CU`, `r1`, `r2`, `n1`
+    "args":
+    {
+        "arg1":"num", // arg1 jest liczbą
+        "arg2":"num"  // arg2 jest liczbą
+    },
+    "bin":
+    {
+        "CU":1,      // Argument `CU` jest stałą 1
+        "r2":0,      // Argument `r2` jest stałą 0
+        "r1":"arg2", // Argument `r1` jest kojarzony z `arg1`
+        "n1":"arg1"  // Argument `r2` jest kojarzony z `arg2`
+    }
+}
+```
