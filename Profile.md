@@ -115,7 +115,21 @@ Offset określa przesunięcie finalnego adresu
 0000          4        
 0000          5        
 ```
-
+### Align 4bit + 0 offset
+```
+{
+    "mode": "align",
+    "bin_len": 4,
+    "offset": 0, 
+}
+```
+```
+0000          0 1    
+0000 0000     2 3       
+0000 0000     4 5       
+0000          6 7        
+0000          8 9        
+```
 
 ## Komendy
 W polu `COMMANDS` definiuje się komendy dostępne dla procesora. Podstawowa struktura definicji komendy wygląda następująco
