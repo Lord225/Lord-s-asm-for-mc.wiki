@@ -151,7 +151,7 @@ Struktura `#ifdef`, `#else`, `#endif` działa tak samo jak w C/C++
 ### Makra
 Makra działają jak definicje ale przyjmują argumenty.
 Struktura makra wygląda następująco:
-```
+```asm
 #macro SWAP_REGS(arg1, arg2)
     xor reg[arg1], reg[arg2]
     xor reg[arg2], reg[arg1]
@@ -159,7 +159,7 @@ Struktura makra wygląda następująco:
 #endmacro
 ```
 potem w kodzie można odwołać się do makra:
-```
+```asm
 mov ram[OUTER_COUNTER], reg[2]
 add reg[1], reg[2]
 SWAP_REGS(1, 2)
@@ -167,7 +167,7 @@ mov reg[2],  ram[OUTER_COUNTER]
 mov 15, reg[3]
 ```
 Zostanie rozwinięte do:
-```
+```asm
 mov ram[OUTER_COUNTER], reg[2]
 add reg[1], reg[2]
 xor reg[1, reg[2]
