@@ -203,3 +203,26 @@ Możliwe wartości:
     }
 }
 ```
+Skok warunkowy
+```jsonc
+"jump greater reg":{
+    "pattern":"jg reg[{arg1}], reg[{arg2}], {arg3}", // matchuje przykładowo jg reg[1], reg[2], MY_LABEL
+    "emulator":"jg_reg_reg",
+    "command_cost":2,
+    "command_layout": "long",
+    "args":
+    {
+        "arg1":"num",
+        "arg2":"num",
+        "arg3":"label"    // arg3 to etykieta a nie liczba.
+    },
+    "bin":
+    {
+        "CU":11,
+        "r1":"arg1",
+        "r2":"arg2",
+        "n1":"arg3"   // Wpisanie adresu argumentu z etykietą pod n1
+    }
+}
+```
+`
