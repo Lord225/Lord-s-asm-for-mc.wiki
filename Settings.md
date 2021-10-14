@@ -1,4 +1,4 @@
-# ArgParser
+# Arg Parser
 Aby uruchomić plik z argParserem należy uruchomić przez pythona.
 ```
 python compile.py --arg1 --arg2       Działa.
@@ -10,7 +10,6 @@ Pokaże szybką ściągę
 
 ## -f --file
 Nazwa pliku z programem
-
 
 Domyślnie src/program.lor
 ## -o --outfile
@@ -39,78 +38,9 @@ Czy program ma zostać zemulowany
 ## --logs
 Czy emulator ma pokazywać w konsoli wszystkie komendy i skoki.
 
+# default.ini
+W pliku `default.ini` znajdują się wszystkie ustawienia programu, w tym wartości domyślne i parametry ArgParsera. Można ustawić inne domyślnie ustawienia aby nie zmieniać go za każdym razem z użyciem argumentów. 
 
-Domyślnie: false
-## -i --info
-Poziom ostrzeżeń emulatora (przepełnienia, nielegalne ruchy, błędy ect)
-* warnings - tylko ostrzeżenia
-* errors - tylko błędy
-* both - błędy i ostrzeżenia
-* None - nic
-
-
-Domyślnie: None
-## --onerror
-Akcja przy napotkaniu błędu
-* interupt - Wyświetli ładny błąd i będzie czekać na input z klawiatury
-* abort    - Wyświetli ładny błąd i zakończy skrypt
-* None     - Wyrzuci brzydki pythonowy błąd
-
-
-Domyślnie: abort
-## --offset
-Ustawienia ważne przy budowaniu, kompilator przesunie adresy programu o daną wartość, dzięki temu program nie musi zaczynać się od linijki 0
-Dla przykładu
-src/program.lor:
-```
-   :CORE0
-0.    KOMENDA
-1.    :skocz_tu
-2.    KOMENDA
-3.    jmp skocz_tu
-4.    KOMENDA
-```
-compiled.txt po `python compile.py --file src/program.lor --offset 0 --onefile` 
-```
-   :CORE0
-0.    KOMENDA
-1.    KOMENDA
-2.    jmp 1
-3.    KOMENDA
-```
-compiled.txt po `python compile.py --file src/program.lor --offset 10 --onefile`
-```
-   :CORE0
-10.    KOMENDA
-11.    KOMENDA
-12.    jmp 11
-13.    KOMENDA
-```
-
-Domyślnie: 0
-## --const NAZWA
-Zdefiniuj stałą, zostanie ona dodana do stałych i uwzględniona przy budowaniu
-
-## --profile
-Podaj nazwę profilu procesora (pliku json) zawierającego definicje komend, link do emulatora i parametry procesora
-Domyślnie "None" (Trzeba zawsze podać)
-
-# settings.ini
-W pliku `settings.ini` znajdują się wszystkie ustawienia programu, w tym wartości domyślne i parametry ArgParsera. Można ustawić inne domyślnie ustawienia aby nie zmieniać go za każdym razem z użyciem argumentów. 
-
-# Settings header
-Pierwsza linijka w pliku z kodem może zawierać ustawienia charakterystyczne tylko dla danego pliku np profil, szybkość symulacji ect.
-
-Zapisuje się w kwadratowych nawiasach, kolejne ustawienia oddziela się przecinkami np
-Uruchamiaj zawsze z profilem pmmini_profile.json
-```
-[PROFILE pmmini_profile.json]
-```
-Uruchamiaj zawsze z profilem pmmini_profile.json i prędkością 3.3
-```
-[PROFILE pmmini_profile.json, SPEED 3.3]
-```
-
-# Priorytety ustawień
-Większość ustawień ma następujące priorytety
-ArgParser > Header > Settings > Default
+# Ustawienia w pliku
+Do pliku źródłowego można dołączyć ustawienia komendą
+`#init`. Więcej informacji w zakładce przy opisie składni
