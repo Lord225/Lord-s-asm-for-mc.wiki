@@ -62,6 +62,61 @@ Każdy argument musi mieć zdefiniowany rozmiar. Kolejność argumentów definiu
     "CORE1"
 ],
 ```
+## Adressing
+W polu `ADRESSING` określa się sposób adresowania pamięci programu.
+```jsonc
+"ADRESSING":
+{
+    "mode":"packed",
+    "bin_len":8,
+    "offset":1
+}
+```
+Finalny adres jest obliczany ze wzoru:
+```label_adress = command_adress_in_bits/bin_len + offset```
+Dostępne opcje to:
+### mode
+`mode` pozwala określić sposób zapisywania komend w romie. Można wyprać:
+* `align` - Oznacza że szerokość słowa maszyny będzie definiowana przez najdłuższą możliwą komendę.
+* `packed` - Oznacza że szerokość komend będzie zmienna i będą one 'upchane' bit za bitem.
+### bin lenght
+`bin_len` pozwala określić jak długi jest jeden adres. gdy `mode` jest ustawiony na `align` to domyślnie `bin_len` jest równy najdłuższej operacji gdy `mode` jest ustawiony na `packed` domyślnie jest on równy `1`.
+Adres jest obliczany w bitach, zostawienie `bin_len` na 1 sprawi że każdy bit będzie oddzielnym adresem. Aby uzyskać adresy co bajt należy ustawić tą wartość na `8`
+### offset 
+Offset określa przesunięcie finalnego adresu
+## Przykłady
+### Packed 4bit + 1 offset
+```
+{
+    "mode": "packed",
+    "bin_len": 4,
+    "offset": 1, 
+}
+```
+```
+0000          1          
+0000 0000     2 3 
+0000 0000     4 5
+0000          6 
+0000          7
+```
+### Align 8bit + 1 offset
+```
+{
+    "mode": "align",
+    "bin_len": 8,
+    "offset": 1, 
+}
+```
+```
+0000          1        
+0000 0000     2        
+0000 0000     3        
+0000          4        
+0000          5        
+```
+
+
 ## Komendy
 W polu `COMMANDS` definiuje się komendy dostępne dla procesora. Podstawowa struktura definicji komendy wygląda następująco
 ```jsonc
