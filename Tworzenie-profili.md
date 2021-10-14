@@ -1,168 +1,151 @@
 # JSON
-Budowa json'a:
-```
+Struktura profilu wygląda następująco
+```jsonc
+"CPU":
 {
-   "CPU":{
-        "Name": "NAZWA PROCESORA",
-        "Architecture": "ARCHITEKTURA PROCESORA",
-        "Author": "AUTOR",
-        "emulator":"NAZWA EMULATORA",
+        "Name": "",   // Nazwa profilu
+        "Arch": "", // Nazwa archutektury
+        "Author": "", // Autor
+        "emulator":"", // Plik z emulatorem (bez rozszerzenia)
         
-        "_COMMENT_0:"Layout argumentów w procesorze",
-        "ARGUMENTS":{}, 
-        
-        "_COMMENT_1:"Definicje dołączone przy budowaniu",
-        "DEFINES":[],
-        
-        "_COMMENT_2:"Parametry procesora",
-        "parametrs":{},
-         
-        "_COMMENT_3:"Definicje komend",
-        "COMMANDS":{}
-   }
-}
-```
-## Name, Architecture, Author
-Są to tylko nazwy procesora. Zostaną dołączone do pliku binarnego i pokazane przy pracy z programem
-## emulator
-Wartość `emulator` powinna zawierać dokładną nazwę emulatora z tym procesorem. (bez rozszerzenia)
-Zostanie ona potem wykorzystana przy emulacji
-## ARGUMENTS
-`ARGUMENTS` powinien mieć następującą budowę:
-```
-"NAZWA_ARG1":{
-   "size":4
-},
-"NAZWA_ARG2":{
-   "size":2
-},
-"NAZWA_ARG3":{
-   "size":2
-},
-"NAZWA_ARG4":{
-   "size":8
-}
-```
-Te argumenty procesora zostaną potem połączone z komendami (rom). Można im przypisywać stałe wartości (np numer operacji cu) lub łączyć je z argumentami.
-Nazwy powinny być zwięzłe, a kolejność występowania argumentów musi zgadzać się z kolejnością ich występowania w procesorze. Rozmiar podawany jest w bitach.
-## DEFINES
-`DEFINES` powinien zawierać następującą strukturę:
-```
-"DEFINES":[
-   "DEF_0",
-   "DEF_1"
-],
-```
-Jest to lista definicji dołączana w czasie kompilacji. (równoważne z #define) Można tego użyć aby zachować kompatybilność z innymi procesorami lub by wykorzystać jakieś specjalne sztuczki na architekturze.
-## parametrs
-`parametrs` powinien zawierać następującą strukturę:
-```
-"parametrs":{
-    "clock_speed":"",
-    "word len":-1,
-    "num of regs":-1,
+        "ARGUMENTS":{"variants":{}}, // Budowa romu z jego wariantami (patrz niżej)
 
-    "ram adress space":{
-        "min":0,
-        "max":255
-    },
-    "rom adress space":{
-        "min":0,
-        "max":255
-    },
-    "cores":-1,
-    "arguments sizes":{
-        "const":255,
-        "reg":3,
-        "ram":255,
-        "ptr":3,
-        "adress":255
-    }
-},
-```
-Podstawowe, ogólne parametry procesora:
-* clock_speed - prędkość zegara - wykorzystywana przy symulacji
-* word len - Długość słowa w bitach
-* num of regs - ilość rejestrów
-* ram adress space - Adresy ramu (minimalny i maksymalny)
-* ram adress space - Adresy romu (minimalny i maksymalny)
-* cores - Ilość rdzeni
-* arguments sizes - Abstrakcyjne maksymalne wartości argumentów (dziesiętne) 
-## COMMANDS
-`COMMANDS` zawiera definicje wszystkich komend.
-komendy definiuje się z nazwą
-```
-"COMMANDS":{
-   "Komenda1":{},
-   "Komenda2":{},
-   "Komenda3":{}
+        "DEFINES":[], // Definicje dodawane do programu
+        "KEYWORDS": [], // Oczekiwane punkty wejściowe
+        "COMMANDS": {} // Lista Komend (patrz niżej)
 }
 ```
-Każda komenda zawiera następujące atybuty:
-```
-"Komenda1":{
-    "name":"",
-    "type":"",
-    "subtype":"",
-    "emulator":"",
-    "description":"",
-    "example":"",
+Pierwsze 4 pola to są po prostu ciągi znaków. Mogą być równe przykładowo `LorDOS_3`, `LorDOS`, `Lord225`, `lord_emulator`
 
-    "args":[],
-    "bin":{}
-},
-```
-# opisy atrybutów
-* name - nazwa komendy (Używana przy kompilacji, NIE MOŻE ZAWIERAĆ SPACJI, np: `mov`, `add`, `read`)
-* type - typ komendy, dostępne: `mov`, `alu`, `JUMP`,`OTHER`
-* subtype - podtyp komendy, dostępne: `mov`, `alu_long`, `alu_long`, `jump_uncond`, `jump_cond`, `call_uncond`, `call_cond`, `OTHER`
-`type` i `subtype` używany jest do optymalizacji
-* emulator - nazwa odpowiadającej komendy w emulatorze (w klasie Core), zostanie z nią linkowana.
-* description - opis działania komendy
-* example - przykład użycia z '{}' zamiast argumentów np `mov ${}, reg[{}]`
-* args - opis argumentów
-* bin - sposób interpretacji przy kompilacji
-# args
-args zawiera specyfikacje argumentów, struktura:
-```
-"args":[
-    {
-        "type":"",
-        "name":""
-    },
-    {
-        "type":"",
-        "name":""
-    }
-],
-```
-argumenty podaje się jako listę, w której każda wartość zawiera atrybut `type` i `name`, gdzie typ zawiera się w typach argumentów (`const`,`reg`,`ram`,`ptr`,`adress` (te same argumenty co w `arguments sizes` (patrz parametrs))
-* const - stała wartość ($x)
-* reg   - rejestr (reg[x])
-* ram   - odwołanie do ramu (ram[x])
-* ptr   - wskaźnik na ram (ram[reg[x]])
-* adress - znacznik, adres rom
-`name` wyjątkowa dla listy argumentów nazwa. Używana potem w `bin` do nawigacji.
-Przykładowa lista argumentów:
-```
-"args":[
-    {
-        "type":"reg",
-        "name":"from"
-    },
-    {
-        "type":"ptr",
-        "name":"ptr"
-    }
-],
-```
-Co będzie oznaczało że komenda zawiera pierwszy argument typu reg i drugi typu ptr np:
-NAZWA reg[0], ram[reg[1]]
-# bin 
-`bin` to sposób tłumaczenia argumentów w asemblerze na argumenty w procesorze. Odwołują się do wartości podanych w `ARGUMENTS` (patrz wyżej) można przypisywać argumentom procesora wartości stałe albo podane argumenty:
-Dla przykładu gdy `ARGUMENTS` jest równe:
-```
+## Argumenty
+Argumenty definiują w jaki sposób ma być reprezentowany ROM w pamięci i jakie N-bitowe argumenty on posiada.
+Przykładowym 'Layoutem' ROMU może być:
+```jsonc
 "ARGUMENTS":{
+    "variants":{
+        "short":{ // Wariant 'short', krótka 8-bitowa komenda zawierająca - Jeden 4 bitowy argument "CU" i dwa dwubitowe "r1" i "r2"
+            "CU":{
+                "size":4
+            },
+            "r2":{
+                "size":2
+            },
+            "r1":{
+                "size":2
+            }
+        },
+        "long":{ // Wariant 'long', Długa 16-bitowa komenda zawierająca - Jeden 4 bitowy argument "CU" i dwa dwubitowe "r1" i "r2" i 8 bitową wartość "n1"
+            "CU":{
+                "size":4
+            },
+            "r2":{
+                "size":2
+            },
+            "r1":{
+                "size":2
+            },
+            "n1":{
+                "size":8
+            }
+        }
+    }
+}
+```
+Każdy argument musi mieć zdefiniowany rozmiar. Kolejność argumentów definiuje sposób ich pojawiania się w wynikowym pliku.
+## DEFINES & KEYWORDS
+```jsonc
+"DEFINES":[
+    "__MY_DEF_1__"
+],
+"KEYWORDS":[
+    "CORE0",
+    "CORE1"
+],
+```
+## Komendy
+W polu `COMMANDS` definiuje się komendy dostępne dla procesora. Podstawowa struktura definicji komendy wygląda następująco
+```jsonc
+"nop":    // Nazwa komendy, dowolna, Na nic nie wpływa
+{
+    "pattern":"nop", // Wzór komendy
+    "emulator":"nop", // Nazwa komendy w emulatorze
+    "command_cost":1, // Jak droga komenda jest w wykonaniu (używane do estymacji czasu pracy)
+    "command_layout": "short", // Rozkład w ROMie
+    "args":{}, // Definicja typów argumentów komendy
+    "bin":{} // Definicja mapowania argumenty -> ROM
+}
+```
+### Pattern
+Wzory komend są najważniejsze. Służy do określania w jaki sposób mają być szukane komendy
+Przykładowa komenda wygląda następująco
+```
+mov {arg1}, reg[{arg2}]
+```
+Miejsca w których mogą być argumenty oznacza się nawiasami wąsatymi `{` i `}`, podając unikatową nazwę pomiędzy.
+Komenda wyżej posiada dwa argumenty: `arg1` po mov i przed przecinkiem, i `arg2` między `[` a `]`
+
+Komenda wyżej zostanie zinterpretowana jako:
+* Ciąg znaków `mov`
+* Argument1
+* Ciąg znaków `,`
+* Ciąg znaków `reg`
+* Ciąg znaków `[`
+* Argument2
+* Ciąg znaków `]`
+Gdzie między poszczególnymi elementami może być dowolna ilość znaków białych
+We wzorze znaki białe są dozwolone między dowolnymi znakami nie będącymi literami/cyframi/podłogami (czyli na przykład między `[]!@#$%^&()`)
+
+Kilka przykładowych wzorów komend:
+`xor reg[{arg1}], reg[{arg2}]` 
+Przykład komendy: `xor reg[1], reg[2]`, `xor  reg [ 1 ] , reg [ 3 ]`
+
+`je reg[{arg1}], reg[{arg2}], {arg3}`
+Przykład komendy: `je reg[1], reg[2], LABEL`
+
+`mov ram[reg[{arg1}]], reg[{arg2}]`
+Przykład komendy: `mov ram[reg[2]], reg[3]`
+
+`jmp {adress}`
+Przykład komendy: `jmp my_label`
+
+Typy argumentów definiuje się w polu `args`. Przy dopasowywaniu niezgodność typów sprawia że komenda zostanie odrzucona. 
+
+### Emulator
+Pole `emulator` to ciąg znaków określający pod jaką nazwą należy szukać funkcji emulatora.
+
+### Args
+Pole `args` określa typy każdego z argumentów podanego w `pattern`. Przy parsowaniu typy argumentów będą sprawdzane.
+Przykładowo dla wzoru `jg reg[{arg1}], reg[{arg2}], {arg3}` definiującego trzy argumenty: `arg1`, `arg2`, `arg3` powinno się określić ich typy w polu `args`:
+```jsonc
+"args":
+{
+    "arg1":"num",
+    "arg2":"num",
+    "arg3":"label"
+}
+```
+Dostępne typy to:
+* num - dowolna liczba, czyli na przykład `10`, `0xFF`, `0b1100` 
+* label - dowolna etykieta w programie (punkt do którego można skoczyć)
+* any_str - dowolny ciąg znaków (słowo)
+
+### Command Layout & Command Cost
+`command_cost` może być dowolną liczbą, która określa ile czasu zajmie dana komenda. Pole opcjonalne
+`command_layout` to ciąg znaków który musi znajdować się jako klucz w polu `ARGUMENTS`/`variants` (definicji ROM'u, patrz wyżej)
+
+Przykładowe wartości:
+```jsonc
+"command_cost":1,
+"command_layout": "short",
+```
+
+### Bin
+Pole `bin` określa w jaki sposób mają być ustawione argumenty w ROM'ie. Może zawierać jedynie wartości
+które występują w wybranym layoutcie ROM'u. 
+
+Przykładowo jeżeli wybierze się layout `short`
+```jsonc
+"short":{ // Dostępne argumenty: "CU", "r1", "r2"
     "CU":{
         "size":4
     },
@@ -171,45 +154,21 @@ Dla przykładu gdy `ARGUMENTS` jest równe:
     },
     "r1":{
         "size":2
-    },
-    "n1":{
-        "size":8
     }
 },
 ```
-(argumenty z PMMINI)
-i w naszej komendzie chcemy by "CU" = 1 i "r2" argumentowi pierwszemu (uznając że argument pierwszy ma przypisaną nazwę "arg1")
-```
-"bin":{
-    "CU":1,
-    "r2":"arg1"
+```jsonc
+"command_layout": "short",
+"bin":
+{
+    "CU":2,      // Ustawienie argumentu na wartość stałą, w tym przypadku argument CU zawsze będzie miał wartość 2
+    "r1":"arg2", // Ustawienie "r1" na wartość argumentu arg2
+    "r2":"arg1"  // Ustawienie "r2" na wartość argumentu arg1
 }
 ```
-# Przykłady komend:
-Wpis stałej do rejestru:
-```
-"mov const reg":{
-    "name":"mov",
-    "type":"mov",
-    "subtype":"mov",
-    "emulator":"mov_const_reg",
-    "description":"Write const to register",
-    "example":"mov {}, reg[{}]",
+Możliwe wartości:
+* int  - Zostanie zinterpretowana jako stała
+* str  - Zostanie ustawione na wartość argumentu podanego w ciągu znaków
+* dict - Inne specjalistyczne funkcje do przetrwania argumentów. 
 
-    "args":[
-        {
-            "type":"const",
-            "name":"value"
-        },
-        {
-            "type":"reg",
-            "name":"to"
-        }
-    ],
-    "bin":{
-        "CU":1,
-        "r1":"to",
-        "n1":"value"
-    }
-},
-```
+
