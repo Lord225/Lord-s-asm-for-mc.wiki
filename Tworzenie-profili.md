@@ -92,6 +92,7 @@ Komenda wyżej zostanie zinterpretowana jako:
 * Ciąg znaków `[`
 * Argument2
 * Ciąg znaków `]`
+
 Gdzie między poszczególnymi elementami może być dowolna ilość znaków białych
 We wzorze znaki białe są dozwolone między dowolnymi znakami nie będącymi literami/cyframi/podłogami (czyli na przykład między `[]!@#$%^&()`)
 
@@ -116,6 +117,7 @@ Pole `emulator` to ciąg znaków określający pod jaką nazwą należy szukać 
 ### Args
 Pole `args` określa typy każdego z argumentów podanego w `pattern`. Przy parsowaniu typy argumentów będą sprawdzane.
 Przykładowo dla wzoru `jg reg[{arg1}], reg[{arg2}], {arg3}` definiującego trzy argumenty: `arg1`, `arg2`, `arg3` powinno się określić ich typy w polu `args`:
+
 ```jsonc
 "args":
 {
@@ -124,7 +126,9 @@ Przykładowo dla wzoru `jg reg[{arg1}], reg[{arg2}], {arg3}` definiującego trzy
     "arg3":"label"
 }
 ```
+
 Dostępne typy to:
+
 * num - dowolna liczba, czyli na przykład `10`, `0xFF`, `0b1100` 
 * label - dowolna etykieta w programie (punkt do którego można skoczyć)
 * any_str - dowolny ciąg znaków (słowo)
