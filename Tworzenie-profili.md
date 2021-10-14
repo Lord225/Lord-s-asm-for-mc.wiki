@@ -97,16 +97,21 @@ Gdzie między poszczególnymi elementami może być dowolna ilość znaków bia�
 We wzorze znaki białe są dozwolone między dowolnymi znakami nie będącymi literami/cyframi/podłogami (czyli na przykład między `[]!@#$%^&()`)
 
 Kilka przykładowych wzorów komend:
+
 `xor reg[{arg1}], reg[{arg2}]` 
+
 Przykład komendy: `xor reg[1], reg[2]`, `xor  reg [ 1 ] , reg [ 3 ]`
 
 `je reg[{arg1}], reg[{arg2}], {arg3}`
+
 Przykład komendy: `je reg[1], reg[2], LABEL`
 
 `mov ram[reg[{arg1}]], reg[{arg2}]`
+
 Przykład komendy: `mov ram[reg[2]], reg[3]`
 
 `jmp {adress}`
+
 Przykład komendy: `jmp my_label`
 
 Typy argumentów definiuje się w polu `args`. Przy dopasowywaniu niezgodność typów sprawia że komenda zostanie odrzucona. 
