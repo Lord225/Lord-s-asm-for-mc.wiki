@@ -7,7 +7,8 @@ Struktura profilu wygląda następująco
         "Arch": "", // Nazwa archutektury
         "Author": "", // Autor
         "emulator":"", // Plik z emulatorem (bez rozszerzenia)
-        
+        "time_per_cycle":0, // Prędkość procesora w hertzach
+
         "ARGUMENTS":{"variants":{}}, // Budowa romu z jego wariantami (patrz niżej)
         "ADRESSING":{}, // Metoda mapowania pamięci
 
@@ -138,10 +139,7 @@ W polu `COMMANDS` definiuje się komendy dostępne dla procesora. Podstawowa str
 "nop":    // Nazwa komendy, dowolna, Na nic nie wpływa
 {
     "pattern":"nop", // Wzór komendy
-    "emulator":"nop", // Nazwa komendy w emulatorze
-    "command_cost":1, // Jak droga komenda jest w wykonaniu (używane do estymacji czasu pracy)
     "command_layout": "short", // Rozkład w ROMie
-    "args":{}, // Definicja typów argumentów komendy
     "bin":{} // Definicja mapowania argumenty -> ROM
 }
 ```
@@ -149,10 +147,25 @@ W polu `COMMANDS` definiuje się komendy dostępne dla procesora. Podstawowa str
 Wzory komend są najważniejsze. Służy do określania w jaki sposób mają być szukane komendy
 Przykładowa komenda wygląda następująco
 ```
-mov {arg1}, reg[{arg2}]
+mov {arg1:num}, reg[{arg2:num}]
 ```
-Miejsca w których mogą być argumenty oznacza się nawiasami wąsatymi `{` i `}`, podając unikatową nazwę pomiędzy.
-Komenda wyżej posiada dwa argumenty: `arg1` po mov i przed przecinkiem, i `arg2` między `[` a `]`
+Miejsca w których mogą być argumenty oznacza się nawiasami wąsatymi `{` i `}`, podając unikatową nazwę pomiędzy i typ argumentu rozdzielając je znakiem `:` na przykład argument o nazwie `argument1` i typowi liczbowemu definiuje się następująco:
+```
+{argument1:num}
+```
+Dostępne typy to:
+
+* num - dowolna liczba, czyli na przykład `10`, `0xFF`, `0b1100` 
+* label - dowolna etykieta w programie (punkt do którego można skoczyć)
+* any_str - dowolny ciąg znaków (słowo)
+
+W przyszłości będą dostępne:
+* offset_label - offset do dowolnej etykiety w programie
+* hex_num - liczba podana w systemie hexadecymalnym
+* bin_num - liczba podana w systemie binarnym
+* dec_num - liczba podana w systemie dziesiętym
+
+Komenda wyżej posiada dwa argumenty: `arg1`, typu liczbowego po mov i przed przecinkiem, i `arg2` też typu liczbowego między `[` a `]`
 
 Komenda wyżej zostanie zinterpretowana jako:
 * Ciąg znaków `mov`
@@ -168,53 +181,27 @@ We wzorze znaki białe są dozwolone między dowolnymi znakami nie będącymi li
 
 Kilka przykładowych wzorów komend:
 
-`xor reg[{arg1}], reg[{arg2}]` 
+`xor reg[{arg1:num}], reg[{arg2:num}]` 
 
 Przykład komendy: `xor reg[1], reg[2]`, `xor  reg [ 1 ] , reg [ 3 ]`
 
-`je reg[{arg1}], reg[{arg2}], {arg3}`
+`je reg[{arg1:num}], reg[{arg2:num}], {arg3:label}`
 
 Przykład komendy: `je reg[1], reg[2], LABEL`
 
-`mov ram[reg[{arg1}]], reg[{arg2}]`
+`mov ram[reg[{arg1:num}]], reg[{arg2:num}]`
 
 Przykład komendy: `mov ram[reg[2]], reg[3]`
 
-`jmp {adress}`
+`jmp {adress:label}`
 
 Przykład komendy: `jmp my_label`
 
-Typy argumentów definiuje się w polu `args`. Przy dopasowywaniu niezgodność typów sprawia że komenda zostanie odrzucona. 
-
-### Emulator
-Pole `emulator` to ciąg znaków określający pod jaką nazwą należy szukać funkcji emulatora.
-
-### Args
-Pole `args` określa typy każdego z argumentów podanego w `pattern`. Przy parsowaniu typy argumentów będą sprawdzane.
-Przykładowo dla wzoru `jg reg[{arg1}], reg[{arg2}], {arg3}` definiującego trzy argumenty: `arg1`, `arg2`, `arg3` powinno się określić ich typy w polu `args`:
-
-```jsonc
-"args":
-{
-    "arg1":"num",
-    "arg2":"num",
-    "arg3":"label"
-}
-```
-
-Dostępne typy to:
-
-* num - dowolna liczba, czyli na przykład `10`, `0xFF`, `0b1100` 
-* label - dowolna etykieta w programie (punkt do którego można skoczyć)
-* any_str - dowolny ciąg znaków (słowo)
-
-### Command Layout & Command Cost
-`command_cost` może być dowolną liczbą, która określa ile czasu zajmie dana komenda. Pole opcjonalne
+### Command Layout
 `command_layout` to ciąg znaków który musi znajdować się jako klucz w polu `ARGUMENTS`/`variants` (definicji ROM'u, patrz wyżej)
 
 Przykładowe wartości:
 ```jsonc
-"command_cost":1,
 "command_layout": "short",
 ```
 
@@ -255,15 +242,8 @@ Możliwe wartości:
 ```jsonc
 "mov imm reg":
 {
-    "pattern":"mov {arg1}, reg[{arg2}]",  // match'uje komendy takie jak: mov 1, reg[1] lub mov 100 , reg [ 3 ]
-    "emulator":"mov_imm_reg", // Określa że ta komenda w emulatorze nazywa się `mov_imm_reg`
-    "command_cost":2,   // Jest to długa komenda trwająca 2 ticki
+    "pattern":"mov {arg1:num}, reg[{arg2:num}]",  // match'uje komendy takie jak: mov 1, reg[1] lub mov 100 , reg [ 3 ]
     "command_layout": "long", // Posiada 'długi' layout zawierający pola `CU`, `r1`, `r2`, `n1`
-    "args":
-    {
-        "arg1":"num", // arg1 jest liczbą
-        "arg2":"num"  // arg2 jest liczbą
-    },
     "bin":
     {
         "CU":1,      // Argument `CU` jest stałą 1
@@ -276,16 +256,8 @@ Możliwe wartości:
 ### Skok warunkowy
 ```jsonc
 "jump greater reg":{
-    "pattern":"jg reg[{arg1}], reg[{arg2}], {arg3}", // matchuje przykładowo jg reg[1], reg[2], MY_LABEL
-    "emulator":"jg_reg_reg",
-    "command_cost":2,
+    "pattern":"jg reg[{arg1:num}], reg[{arg2:num}], {arg3:label}", // matchuje przykładowo jg reg[1], reg[2], MY_LABEL
     "command_layout": "long",
-    "args":
-    {
-        "arg1":"num",
-        "arg2":"num",
-        "arg3":"label"    // arg3 to etykieta a nie liczba.
-    },
     "bin":
     {
         "CU":11,
