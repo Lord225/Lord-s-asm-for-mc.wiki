@@ -235,7 +235,7 @@ Przykładowo jeżeli wybierze się layout `short`
 Możliwe wartości:
 * int  - Zostanie zinterpretowana jako stała
 * str  - Zostanie ustawione na wartość argumentu podanego w ciągu znaków
-* dict - Inne specjalistyczne funkcje do przetrwania argumentów. 
+* dict - Inne specjalistyczne funkcje do przetrwania argumentów. Można odwoływać się do funkcji pythona, definiować swoje lambdy albo tworzyć słowniki. Więcej na samym końcu pliku.
 
 ## Przykładowa definicja komendy
 ### Wpis do rejestru
@@ -267,3 +267,9 @@ Możliwe wartości:
     }
 }
 ```
+
+## Bin - Nietypowe funkcje przetwarzające argumenty
+Jeżeli w komendzie, pole `bin` będzie miało przypisaną wartość `dict` będzie można w środku zdefiniować jedną z następujących struktur
+* `{"eval":"LAMBDA"}` - pole `"LAMBDA"` powinno zawierać wyrażenie które może odwoływać się do argumentów we wzorze. Powinno zwrócić `int` lub `None`
+* `{"py":"FUNKCJA"}` - nazwa funkcji w pliku emulatora, z mainscope'a. Jeżeli nazwa argumentu zgadza się z tą we wzorze zostanie ona podana. Powinno zwrócić `int` lub `None`
+* `{"map":{}}` - Mapa która mapuje wartości str na liczby.
