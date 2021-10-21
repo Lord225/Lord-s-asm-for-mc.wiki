@@ -67,3 +67,4 @@ Parsing error: Cannot parse command: 'mv reg[1], ram[0xA1]', Maybe you meant: 'm
 Command differs with:
  *  'mov' != 'mv'
 ```
+Nie należy bezgranicznie ufać tej fladze. Nie gwarantuje poprawnej podpowiedzi.
