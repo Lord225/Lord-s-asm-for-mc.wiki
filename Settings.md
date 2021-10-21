@@ -44,3 +44,26 @@ W pliku `default.ini` znajdują się wszystkie ustawienia programu, w tym warto�
 # Ustawienia w pliku
 Do pliku źródłowego można dołączyć ustawienia komendą
 `#init`. Więcej informacji w zakładce przy opisie składni
+## --why
+Kompilator bardziej się postara przy wyświetlaniu komunikatu błędu.
+
+Jeżeli kompilator nie był wstanie określić komendy która została użyta w programie, użyje on wolniejszego algorytmu w celu oszacowania o którą komendę chodziło, wyświetlając dokładniejszy błąd.
+
+Przykładowo popełnienie literówki w pliku wejściowym bez `--why` Wyświetli taki komunikat:
+```
+(base) [..]\Lord-s-asm-for-mc>python compile.py --save pad
+Lord's Compiler Redux is working on 'src/program.lor'
+**************************************************
+Error in line 17:
+Parsing error: Cannot parse command: 'mv reg[1], ram[0xA1]', Use --why to use fuzzy search to get more info
+```
+Z flagą `--why` wyświetli więcej informacji
+```
+(base) [..]\Lord-s-asm-for-mc>python compile.py --save pad --why
+Lord's Compiler Redux is working on 'src/program.lor'
+**************************************************
+Error in line 17:
+Parsing error: Cannot parse command: 'mv reg[1], ram[0xA1]', Maybe you meant: 'mov reg [ arg1 ] , ram [ arg2 ]'
+Command differs with:
+ *  'mov' != 'mv'
+```
