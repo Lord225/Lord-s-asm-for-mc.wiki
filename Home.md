@@ -37,5 +37,5 @@ Instalacja wtyczki do rozszerzenia `.lor` jest opisana [tutaj](https://github.co
 # [Błędy](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Errors)
 Niektóre błędy kompilacji są opisane [tutaj](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Errors)
 
-# [Tworzenie Profili](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Tworzenie-profili)
+# [Tworzenie Profili](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Profile)
 Struktura plików `.json` i emulatorów jest opisana [tutaj](https://github.com/Lord225/Lord-s-asm-for-mc/wiki/Profile)
