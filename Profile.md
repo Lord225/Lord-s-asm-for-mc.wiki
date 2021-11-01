@@ -21,7 +21,7 @@ Pierwsze 3 pola to są po prostu ciągi znaków. Mogą być równe przykładowo 
 ## Emulator
 Pole `emulator` zazwyczaj przyjmuje `null` jeżeli emulator nie jest dostępny lub nazwę emulatora w folderze `profiles` w postaci `str`, bez rozszerzenia.
 Można zdefiniować tutaj ustawienia emulacji z użyciem zewnętrznego emulatora korzystając ze schematu poniżej:
-```json
+```jsonc
 "emulator":{
     "output": // Ustawienia wyjścia
     {
