@@ -17,8 +17,32 @@ Struktura profilu wygląda następująco
         "COMMANDS": {} // Lista Komend (patrz niżej)
 }
 ```
-Pierwsze 4 pola to są po prostu ciągi znaków. Mogą być równe przykładowo `LorDOS_3`, `LorDOS`, `Lord225`, `lord_emulator`
-
+Pierwsze 3 pola to są po prostu ciągi znaków. Mogą być równe przykładowo `LorDOS_3`, `LorDOS`, `Lord225`
+## Emulator
+Pole `emulator` zazwyczaj przyjmuje `null` jeżeli emulator nie jest dostępny lub nazwę emulatora w folderze `profiles` w postaci `str`, bez rozszerzenia.
+Można zdefiniować tutaj ustawienia emulacji z użyciem zewnętrznego emulatora korzystając ze schematu poniżej:
+```json
+"emulator":{
+    "output": // Ustawienia wyjścia
+    {
+        "save":{ // Nadpisanie ustawień kompilatora przy zapisywaniu
+            "save":"raw",
+            "comments":"False",
+            "output":"output/binary.txt" // Plik wyjściowy będzie miał nazwę output/binary_NAZWA_ENTRY_POINTA.txt
+        },
+        "data":{ // Ustawienia zapisywania danych (#data)
+            "save": "hex",
+            "output": "output/data.txt"
+        }
+    },
+    "emulation": // Ścieżka emulacji
+    { 
+        "path": "profiles/example_emulator.exe", // Scieżka do emulatora (plik wykonywalny)
+        "args": ["-i", "output/binary_ENTRY.txt", "-o", "output/emulation_output.txt"] // Argumenty emulacji (odwołanie do outputu z emulatora)
+    }
+},
+```
+Plik wykonywalny zostanie wywołany z folderu domowego emulatora (tego samego w którym jest plik `compile.py`. 
 ## Argumenty
 Argumenty definiują w jaki sposób ma być reprezentowany ROM w pamięci i jakie N-bitowe argumenty on posiada.
 Przykładowym 'Layoutem' ROMU może być:
