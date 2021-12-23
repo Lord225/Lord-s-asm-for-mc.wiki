@@ -277,6 +277,7 @@ Wartości komendy mogą korzystać ze składni pythona w celu definiowania bardz
     "r2":"arg1%32"  // Ustawienie "r2" na modulo 32 arg1
 }
 ```
+Wyrażenia zawsze muszą zwracać int (lub None, jeżeli doszło do błędu)
 
 ## Przykładowa definicja komendy
 ### Wpis do rejestru
@@ -335,7 +336,7 @@ Jeżeli chce się uzyskać efekt: `AAAAXXXXBBBB` gdzie `AAAAABBBB` to jeden, 9bi
     "command_layout": "splited",
     "bin":
     {
-        "A":"arg1>>5",     // Zaznaczanie 5 ostatnich bitów. Nie dodano %16 ponieważ w przypadku przepełnienia 16bitów, kompilator zwróci błąd zamiast zawijać liczbę.
+        "A":"arg1>>5",     // Ignorowanie 4 pierwszych bitów. Nie dodano %16 ponieważ w przypadku przepełnienia 16bitów, kompilator zwróci błąd zamiast zawijać liczbę.
         "X":"arg2",
         "B":"arg1%32"           // Zaznaczanie 4 pierwszych bitów.
     }
