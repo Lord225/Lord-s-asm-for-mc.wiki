@@ -259,13 +259,13 @@ Przykładowo jeżeli wybierze się layout `short`
 "bin":
 {
     "CU":2,      // Ustawienie argumentu na wartość stałą, w tym przypadku argument CU zawsze będzie miał wartość 2
-    "r1":"arg2", // Ustawienie "r1" na wartość argumentu arg2
-    "r2":"arg1"  // Ustawienie "r2" na wartość argumentu arg1
+    "r1":"2*arg2+1", // Ustawienie "r1" na wartość 2*arg2 + 1
+    "r2":"arg1%32"  // Ustawienie "r2" na wartość modulo 32 arg1
 }
 ```
 Możliwe wartości:
 * int  - Zostanie zinterpretowana jako stała
-* str  - Zostanie ustawiona na wyrażenie podane w stringu/
+* str  - Zostanie ustawiona na wyrażenie podane w stringu
 
 Wartości komendy mogą korzystać ze składni pythona w celu definiowania bardziej złożonych relacji: input->output. Na przykład:
 "bin":
