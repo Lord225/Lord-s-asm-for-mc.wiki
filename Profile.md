@@ -259,8 +259,8 @@ Przykładowo jeżeli wybierze się layout `short`
 "bin":
 {
     "CU":2,      // Ustawienie argumentu na wartość stałą, w tym przypadku argument CU zawsze będzie miał wartość 2
-    "r1":"2*arg2+1", // Ustawienie "r1" na wartość 2*arg2 + 1
-    "r2":"arg1%32"  // Ustawienie "r2" na wartość modulo 32 arg1
+    "r1":"arg2", // Ustawienie "r1" na wartość arg2
+    "r2":"arg1"  // Ustawienie "r2" na wartość arg1
 }
 ```
 Możliwe wartości:
@@ -268,6 +268,7 @@ Możliwe wartości:
 * str  - Zostanie ustawiona na wyrażenie podane w stringu
 
 Wartości komendy mogą korzystać ze składni pythona w celu definiowania bardziej złożonych relacji: input->output. Na przykład:
+
 "bin":
 {
     "CU":0,
@@ -306,9 +307,3 @@ Wartości komendy mogą korzystać ze składni pythona w celu definiowania bardz
     }
 }
 ```
-
-## Bin - Nietypowe funkcje przetwarzające argumenty
-Jeżeli w komendzie, pole `bin` będzie miało przypisaną wartość `dict` będzie można w środku zdefiniować jedną z następujących struktur
-* `{"eval":"LAMBDA"}` - pole `"LAMBDA"` powinno zawierać wyrażenie które może odwoływać się do argumentów we wzorze. Powinno zwrócić `int` lub `None`
-* `{"py":"FUNKCJA"}` - nazwa funkcji w pliku emulatora, z mainscope'a. Jeżeli nazwa argumentu zgadza się z tą we wzorze zostanie ona podana. Powinno zwrócić `int` lub `None`
-* `{"map":{}}` - Mapa która mapuje wartości str na liczby.
