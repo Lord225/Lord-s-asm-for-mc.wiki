@@ -277,7 +277,7 @@ Wartości komendy mogą korzystać ze składni pythona w celu definiowania bardz
     "r2":"arg1%32"  // Ustawienie "r2" na modulo 32 arg1
 }
 ```
-Wyrażenia zawsze muszą zwracać int (lub None, jeżeli doszło do błędu)
+Wyrażenia zawsze muszą zwracać int, None albo wywołać wyjątek. Inne wartości będą traktowane jako błąd w profilu.
 
 ## Przykładowa definicja komendy
 ### Wpis do rejestru
