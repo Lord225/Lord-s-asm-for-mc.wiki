@@ -47,10 +47,13 @@ Plik wykonywalny zostanie wywołany z folderu domowego emulatora (tego samego w 
 ## Argumenty
 Argumenty definiują w jaki sposób ma być reprezentowany ROM w pamięci i jakie N-bitowe argumenty on posiada.
 Do każdego argumentu można dodać opcjonalne enkodowanie. Dostępne to:
-* `bin` - Zwykła liczba binarna z LSB z prawej strony
-* `binrev` - Liczba binarna z LSB z lewej strony (np `2`, na 4 bitach to: `0100`
+* `bin` - Zwykła liczba binarna z LSB z prawej strony (Automatycznie używa U2 jeżeli liczby są ujemne)
+* `binrev` - Liczba binarna z LSB z lewej strony (np `2`, na 4 bitach to: `0100`)
 * `onehot` - Kod 1 z n, aktywny jest tylko n-ty bit od prawej
 * `onehotrev` - Kod 1 z n, aktywny jest tylko n-ty bit od lewej
+* `unsignedbin` - Kod binarny nie przyjmujący liczb ujemnych (zwraca jako błąd)
+* `signmodulebin` - Moduł liczby z bitem znaku.
+* `u2bin` - Liczba binarna zapisana przy użyciu u2 (Liczby dodatnie poza zakresem oznaczają błąd)
 Domyślnym enkoderem jest `bin`
 
 Przykładowym 'Layoutem' ROMU może być:
