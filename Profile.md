@@ -11,6 +11,7 @@ Struktura profilu wygląda następująco
 
         "ARGUMENTS":{"variants":{}}, // Budowa romu z jego wariantami (patrz niżej)
         "ADRESSING":{}, // Metoda mapowania pamięci
+        "SCHEMATIC":{}, // Sposób budowania schematiców.
 
         "DEFINES":[], // Definicje dodawane do programu
         "KEYWORDS": [], // Oczekiwane punkty wejściowe
@@ -45,6 +46,13 @@ Można zdefiniować tutaj ustawienia emulacji z użyciem zewnętrznego emulatora
 Plik wykonywalny zostanie wywołany z folderu domowego emulatora (tego samego w którym jest plik `compile.py`. 
 ## Argumenty
 Argumenty definiują w jaki sposób ma być reprezentowany ROM w pamięci i jakie N-bitowe argumenty on posiada.
+Do każdego argumentu można dodać opcjonalne enkodowanie. Dostępne to:
+* `bin` - Zwykła liczba binarna z LSB z prawej strony
+* `binrev` - Liczba binarna z LSB z lewej strony (np `2`, na 4 bitach to: `0100`
+* `onehot` - Kod 1 z n, aktywny jest tylko n-ty bit od prawej
+* `onehotrev` - Kod 1 z n, aktywny jest tylko n-ty bit od lewej
+Domyślnym enkoderem jest `bin`
+
 Przykładowym 'Layoutem' ROMU może być:
 ```jsonc
 "ARGUMENTS":{
@@ -72,6 +80,7 @@ Przykładowym 'Layoutem' ROMU może być:
             },
             "n1":{
                 "size":8
+                "encoding":"binrev" // Określenie innego sposobu zapisu liczby
             }
         }
     }
@@ -182,9 +191,7 @@ Dostępne typy to:
 * num - dowolna liczba, czyli na przykład `10`, `0xFF`, `0b1100` 
 * label - dowolna etykieta w programie (punkt do którego można skoczyć)
 * any_str - dowolny ciąg znaków (słowo)
-
-W przyszłości będą dostępne:
-* offset_label - offset do dowolnej etykiety w programie
+* offset_label - adres relatywny do dowolnej etykiety w programie
 * hex_num - liczba podana w systemie hexadecymalnym
 * bin_num - liczba podana w systemie binarnym
 * dec_num - liczba podana w systemie dziesiętym
@@ -258,8 +265,16 @@ Przykładowo jeżeli wybierze się layout `short`
 ```
 Możliwe wartości:
 * int  - Zostanie zinterpretowana jako stała
-* str  - Zostanie ustawione na wartość argumentu podanego w ciągu znaków
-* dict - Inne specjalistyczne funkcje do przetrwania argumentów. Można odwoływać się do funkcji pythona, definiować swoje lambdy albo tworzyć słowniki. Więcej na samym końcu pliku.
+* str  - Zostanie ustawiona na wyrażenie podane w stringu/
+
+Wartości komendy mogą korzystać ze składni pythona w celu definiowania bardziej złożonych relacji: input->output. Na przykład:
+"bin":
+{
+    "CU":0,
+    "r1":"2*arg2+1", // Ustawienie "r1" na arg2*2 + 1
+    "r2":"arg1%32"  // Ustawienie "r2" na modulo 32 arg1
+}
+```
 
 ## Przykładowa definicja komendy
 ### Wpis do rejestru
