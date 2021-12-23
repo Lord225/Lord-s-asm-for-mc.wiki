@@ -269,6 +269,7 @@ Możliwe wartości:
 
 Wartości komendy mogą korzystać ze składni pythona w celu definiowania bardziej złożonych relacji: input->output. Na przykład:
 
+```
 "bin":
 {
     "CU":0,
@@ -304,6 +305,39 @@ Wartości komendy mogą korzystać ze składni pythona w celu definiowania bardz
         "r1":"arg1",
         "r2":"arg2",
         "n1":"arg3"   // Wpisanie adresu argumentu z etykietą pod n1
+    }
+}
+```
+### Przecięcie argumentu na dwie częsci
+Jeżeli chce się uzyskać efekt: `AAAAXXXXBBBB` gdzie `AAAAABBBB` to jeden, 9bitowy argument podany w dwóch miejscach należy użyć wyrażeń aby "zaznaczyć" odpowiednie bity:
+```jsonc
+"ARGUMENTS":{
+    "variants":{
+        "splited":{
+            "A":{
+                "size":4
+            },
+            "X":{
+                "size":4
+            },
+            "B":{
+                "size":5
+            }
+        }
+    }
+},
+```
+
+```jsonc
+"test command":
+{
+    "pattern":"test {arg1:num}, {arg2:num}",
+    "command_layout": "splited",
+    "bin":
+    {
+        "A":"arg1>>5",     // Zaznaczanie 5 ostatnich bitów. Nie dodano %16 ponieważ w przypadku przepełnienia 16bitów, kompilator zwróci błąd zamiast zawijać liczbę.
+        "X":"arg2",
+        "B":"arg1%32"           // Zaznaczanie 4 pierwszych bitów.
     }
 }
 ```
