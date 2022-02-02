@@ -52,7 +52,7 @@ Lub zdefiniować niestandardowy emulator w postaci pliku `exe`
 ```
 Plik wykonywalny zostanie wywołany z folderu domowego emulatora (tego samego w którym jest plik `compile.py`. 
 ## Argumenty
-Argumenty definują "layout" argumentów w romie. 
+To pole definiuje dostępne `layout`'ty argumentów w romie. 
 ```jonsc
 "ARGUMENTS":{
     "variants":{
@@ -89,9 +89,12 @@ Do każdego argumentu można dodać opcjonalne enkodowanie `"encoding":"NAME"`. 
 * `unsignedbin` - Kod binarny nie przyjmujący liczb ujemnych (zwraca jako błąd)
 * `signmodulebin` - Moduł liczby z bitem znaku.
 * `u2bin` - Liczba binarna zapisana przy użyciu u2 (Liczby dodatnie poza zakresem oznaczają błąd)
+
+
 Domyślnym enkoderem jest `bin`
 
-Przykładowym 'Layoutem' ROMU może być:
+
+Przykładowo
 ```jsonc
 "ARGUMENTS":{
     "variants":{
@@ -124,6 +127,25 @@ Przykładowym 'Layoutem' ROMU może być:
     }
 }
 ```
+Zdefinuje dwa `layout`'ty: `short` i `long`
+
+`short`
+```
+0000 00 00
+    \  \  \_ r1
+     \  \___ r2
+      \_____ CU
+```
+`long`
+```
+0000 00 00 00000000
+    \  \  \        \_ n1 (binrev, tzn 2 będzie zapisana jako: 01000000)
+     \  \  \_________ r1
+      \  \___________ r2
+       \_____________ CU
+```
+
+
 Każdy argument musi mieć zdefiniowany rozmiar. Kolejność argumentów definiuje sposób ich pojawiania się w wynikowym pliku.
 ## DEFINES & KEYWORDS
 Definicje zostaną dołączone po załadowaniu pliku i użyte przez preprocesor. Keywordy są używane do definiowania `entry point`'ów w danym procesorze.
