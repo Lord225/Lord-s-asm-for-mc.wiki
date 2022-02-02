@@ -331,11 +331,10 @@ Przykładowo jeżeli wybierze się layout `short`
 }
 ```
 Możliwe wartości:
-* int  - Zostanie zinterpretowana jako stała
-* str  - Zostanie ustawiona na wyrażenie podane w stringu
+* `int` - Zostanie zinterpretowana jako stała
+* `str` - Zostanie ustawiona na wyrażenie podane w stringu
 
 Wartości komendy mogą korzystać ze składni pythona w celu definiowania bardziej złożonych relacji: input->output. Na przykład:
-
 ```
 "bin":
 {
@@ -345,6 +344,10 @@ Wartości komendy mogą korzystać ze składni pythona w celu definiowania bardz
 }
 ```
 Wyrażenia muszą zwracać `int`, `None` lub wyrzucić wyjątek. `None` i wyjątek zawsze będą oznaczały błąd kompilacji z odpowiednim komunikatem. (chyba że wywoła się `ProfileError` lub zwróci się inną wartość niż `int` lub `None` - będzie to uznane zakomunikowane jako błąd profilu a nie kompilacji. Jeżeli wartość `int` będzie poza zakresem danego argumentu, zostanie również zwrócony błąd kompilacji z informacją który argument jest niepoprawny.  
+
+W namespace'ie wyrażeń znajdują się:
+* Wszystkie zdefiniowane argumenty jako liczby (można się do nich odwoływać z użyciem ich nazwy np `arg1`)
+* Moduł `math`
 
 ## Przykładowa definicja komendy
 ### Wpis do rejestru
