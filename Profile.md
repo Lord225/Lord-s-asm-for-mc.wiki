@@ -345,37 +345,40 @@ Przykładowo komenda
 ```
 mov 254, reg[2]
 ```
-Zostanie przetransformowane do
+Wygeneruje
 ```
-CU r2 r1  n1
-01 00 10  11111110
-       \         \__ arg1 (224)
-        \___________ arg2 (2)
+CU   r2 r1  n1
+0001 00 10  11111110
+          \         \__ arg1 (224)
+           \___________ arg2 (2)
 ```
 ### Skok warunkowy
 ```jsonc
 "jump greater reg":{
-    "pattern":"jg reg[{arg1:num}], reg[{arg2:num}], {arg3:label}", // matchuje przykładowo jg reg[1], reg[2], MY_LABEL
+    "pattern":"jg reg[{arg1:num}], reg[{arg2:num}], {arg3:offset_label}",
     "command_layout": "long",
     "bin":
     {
         "CU":11,
         "r1":"arg1",
         "r2":"arg2",
-        "n1":"arg3"   // Wpisanie adresu argumentu z etykietą pod n1
+        "n1":"arg3"  
     }
 }
 ```
 Przykładowo komenda
 ```
-mov 254, reg[2]
+MY_LABEL:
+cmd before
+jg reg[1], reg[2], MY_LABEL
 ```
-Zostanie przetransformowane do
+Wygeneruje
 ```
-CU r2 r1  n1
-01 00 10  11111110
-       \         \__ arg1 (224)
-        \___________ arg2 (2)
+CU   r2 r1  n1
+1011 10 01  11111111
+       \  \         \_ arg3 (-1)
+        \  \__________ arg1 (1)
+         \____________ arg2 (2)
 ```
 
 ### Przecięcie argumentu na dwie częsci
@@ -407,7 +410,18 @@ Jeżeli chce się uzyskać efekt: `AAAAXXXXBBBB` gdzie `AAAAABBBB` to jeden, 9bi
     {
         "A":"arg1>>5",     // Ignorowanie 4 pierwszych bitów. Nie dodano %16 ponieważ w przypadku przepełnienia 16bitów, kompilator zwróci błąd zamiast zawijać liczbę.
         "X":"arg2",
-        "B":"arg1%32"           // Zaznaczanie 4 pierwszych bitów.
+        "B":"arg1%32"      // Zaznaczanie 4 pierwszych bitów.
     }
 }
+```
+Przykładowo komenda:
+```
+test 341, 1 // 341 1010'10101
+```
+Wygeneruje
+```
+1010 0001 10101
+    \    \     \_ B (341%32 = 21)
+     \    \______ X (1)
+      \__________ A (341>>5 = 10)
 ```
