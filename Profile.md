@@ -1,5 +1,5 @@
 # JSON
-Struktura profilu wygląda następująco
+Pola profilu wyglądają następująco
 ```jsonc
 "CPU":
 {
@@ -18,10 +18,17 @@ Struktura profilu wygląda następująco
         "COMMANDS": {} // Lista Komend (patrz niżej)
 }
 ```
-Pierwsze 3 pola to są po prostu ciągi znaków. Mogą być równe przykładowo `LorDOS_3`, `LorDOS`, `Lord225`
+Pierwsze 3 pola to są po ciągi znaków. Mogą być równe przykładowo `LorDOS_3`, `LorDOS`, `Lord225`. Są używane jedynie do generowania komunikatów.
 ## Emulator
-Pole `emulator` zazwyczaj przyjmuje `null` jeżeli emulator nie jest dostępny lub nazwę emulatora w folderze `profiles` w postaci `str`, bez rozszerzenia.
-Można zdefiniować tutaj ustawienia emulacji z użyciem zewnętrznego emulatora korzystając ze schematu poniżej:
+Pole `emulator`przyjmuje `null` jeżeli emulator nie jest dostępny
+```jsonc
+"emulator": null,
+```
+Nazwę emulatora w folderze `profiles` w postaci `str`, bez rozszerzenia.
+```jsonc
+"emulator": "example_emulator", // Link do profiles/example_emulator.py
+```
+Lub zdefiniować niestandardowy emulator w postaci pliku `exe`
 ```jsonc
 "emulator":{
     "output": // Ustawienia wyjścia
@@ -45,8 +52,36 @@ Można zdefiniować tutaj ustawienia emulacji z użyciem zewnętrznego emulatora
 ```
 Plik wykonywalny zostanie wywołany z folderu domowego emulatora (tego samego w którym jest plik `compile.py`. 
 ## Argumenty
-Argumenty definiują w jaki sposób ma być reprezentowany ROM w pamięci i jakie N-bitowe argumenty on posiada.
-Do każdego argumentu można dodać opcjonalne enkodowanie. Dostępne to:
+Argumenty definują "layout" argumentów w romie. 
+```jonsc
+"ARGUMENTS":{
+    "variants":{
+    // Można podać różne warianty i argumenty z ustawieniami
+        "type1":{
+             "Arg1":{  // Nazwa pierwszego argumentu
+                 "size":8 // Rozmiar w bitach
+                 // Opcjonalnie enkodowanie.
+             },
+             "Arg2":{  // Nazwa drugiego argumentu
+                 "size":6 // Rozmiar w bitach
+                 // Opcjonalnie enkodowanie.
+             },
+             "Arg3":{  // Nazwa trzeciego argumentu
+                 "size":4 // Rozmiar w bitach
+                 // Opcjonalnie enkodowanie.
+             }
+        }
+    }
+},
+```
+Taka definicja określa że każda komenda z która korzysta z tego `layout`'u zawira trzy argumenty: `Arg1`, `Arg2` i `Arg3`.
+Każdy posiada inny rozmiar - odpowiednio - 8, 6 i 4 bity:
+```
+Arg1    Arg2  Arg3
+AAAAAAAABBBBBBCCCC (W sumie komenda zajmie 8+6+4 = 18bitów)
+```
+
+Do każdego argumentu można dodać opcjonalne enkodowanie `"encoding":"NAME"`. Dostępne to:
 * `bin` - Zwykła liczba binarna z LSB z prawej strony (Automatycznie używa U2 jeżeli liczby są ujemne)
 * `binrev` - Liczba binarna z LSB z lewej strony (np `2`, na 4 bitach to: `0100`)
 * `onehot` - Kod 1 z n, aktywny jest tylko n-ty bit od prawej
@@ -71,7 +106,7 @@ Przykładowym 'Layoutem' ROMU może być:
                 "size":2
             }
         },
-        "long":{ // Wariant 'long', Długa 16-bitowa komenda zawierająca - Jeden 4 bitowy argument "CU" i dwa dwubitowe "r1" i "r2" i 8 bitową wartość "n1"
+        "long":{ // Wariant 'long', Długa 16-bitowa komenda zawierająca - Jeden 4 bitowy argument "CU", dwa dwubitowe "r1" i "r2" i 8 bitową wartość "n1"
             "CU":{
                 "size":4
             },
@@ -91,6 +126,7 @@ Przykładowym 'Layoutem' ROMU może być:
 ```
 Każdy argument musi mieć zdefiniowany rozmiar. Kolejność argumentów definiuje sposób ich pojawiania się w wynikowym pliku.
 ## DEFINES & KEYWORDS
+Definicje zostaną dołączone po załadowaniu pliku i użyte przez preprocesor. Keywordy są używane do definiowania `entry point`'ów w danym procesorze.
 ```jsonc
 "DEFINES":[
     "__MY_DEF_1__"
@@ -180,7 +216,7 @@ W polu `COMMANDS` definiuje się komendy dostępne dla procesora. Podstawowa str
 }
 ```
 ### Pattern
-Wzory komend są najważniejsze. Służy do określania w jaki sposób mają być szukane komendy
+Pole `pattern` służy do określenia schematu według którego mają być dopasowywane komendy.
 Przykładowa komenda wygląda następująco
 ```
 mov {arg1:num}, reg[{arg2:num}]
@@ -194,11 +230,16 @@ Dostępne typy to:
 * num - dowolna liczba, czyli na przykład `10`, `0xFF`, `0b1100` 
 * label - dowolna etykieta w programie (punkt do którego można skoczyć)
 * any_str - dowolny ciąg znaków (słowo)
-* offset_label - adres relatywny do dowolnej etykiety w programie
-* hex_num - liczba podana w systemie hexadecymalnym
-* bin_num - liczba podana w systemie binarnym
-* dec_num - liczba podana w systemie dziesiętym
+* offset_label - adres relatywny do dowolnej etykiety w programie (Etykieta wskazująca poprzednią komendę będzie miała wartość -1 a następną 1)
+* hex_num - liczba podana w systemie hexadecymalnym (Inne wartości oznaczają błąd)
+* bin_num - liczba podana w systemie binarnym (Inne wartości oznaczają błąd)
+* dec_num - liczba podana w systemie dziesiętym (Inne wartości oznaczają błąd)
 
+
+Korzystając drugi raz z przykładu
+```
+mov {arg1:num}, reg[{arg2:num}]
+```
 Komenda wyżej posiada dwa argumenty: `arg1`, typu liczbowego po mov i przed przecinkiem, i `arg2` też typu liczbowego między `[` a `]`
 
 Komenda wyżej zostanie zinterpretowana jako:
@@ -213,30 +254,31 @@ Komenda wyżej zostanie zinterpretowana jako:
 Gdzie między poszczególnymi elementami może być dowolna ilość znaków białych
 We wzorze znaki białe są dozwolone między dowolnymi znakami nie będącymi literami/cyframi/podłogami (czyli na przykład między `[]!@#$%^&()`)
 
-Kilka przykładowych wzorów komend:
+Kilka przykładowych wzorów:
 
 `xor reg[{arg1:num}], reg[{arg2:num}]` 
 
-Przykład komendy: `xor reg[1], reg[2]`, `xor  reg [ 1 ] , reg [ 3 ]`
+Przykład dopasowanych komend: `xor reg[1], reg[2]`, `xor  reg [ 1 ] , reg [ 3 ]`
 
 `je reg[{arg1:num}], reg[{arg2:num}], {arg3:label}`
 
-Przykład komendy: `je reg[1], reg[2], LABEL`
+Przykład dopasowanej komendy: `je reg[1], reg[2], LABEL`
 
 `mov ram[reg[{arg1:num}]], reg[{arg2:num}]`
 
-Przykład komendy: `mov ram[reg[2]], reg[3]`
+Przykład dopasowanej komendy: `mov ram[reg[2]], reg[3]`
 
 `jmp {adress:label}`
 
-Przykład komendy: `jmp my_label`
+Przykład dopasowanej komendy: `jmp my_label`
 
 ### Command Layout
 `command_layout` to ciąg znaków który musi znajdować się jako klucz w polu `ARGUMENTS`/`variants` (definicji ROM'u, patrz wyżej)
+Służy do określenia z jakiego wariantu romu będziemy korzystać podczas przy danej operacji. 
 
 Przykładowe wartości:
 ```jsonc
-"command_layout": "short",
+"command_layout": "short", // Używamy layout'u short
 ```
 
 ### Bin
@@ -280,7 +322,8 @@ Wartości komendy mogą korzystać ze składni pythona w celu definiowania bardz
     "r2":"arg1%32"  // Ustawienie "r2" na modulo 32 arg1
 }
 ```
-Wyrażenia zawsze muszą zwracać int, None albo wywołać wyjątek. Inne wartości będą traktowane jako błąd w profilu.
+Wyrażenia zawsze muszą zwracać int, None albo wywołać wyjątek. Inne wartości będą traktowane jako błąd w profilu. Można korzystać ze wszystkich funkcji
+pythona, biblioteka math zawsze będzie w przestrzeni nazw. 
 
 ## Przykładowa definicja komendy
 ### Wpis do rejestru
@@ -288,7 +331,7 @@ Wyrażenia zawsze muszą zwracać int, None albo wywołać wyjątek. Inne warto�
 "mov imm reg":
 {
     "pattern":"mov {arg1:num}, reg[{arg2:num}]",  // match'uje komendy takie jak: mov 1, reg[1] lub mov 100 , reg [ 3 ]
-    "command_layout": "long", // Posiada 'długi' layout zawierający pola `CU`, `r1`, `r2`, `n1`
+    "command_layout": "long",                     // Posiada 'długi' layout zawierający pola `CU`, `r1`, `r2`, `n1`
     "bin":
     {
         "CU":1,      // Argument `CU` jest stałą 1
@@ -297,6 +340,15 @@ Wyrażenia zawsze muszą zwracać int, None albo wywołać wyjątek. Inne warto�
         "n1":"arg1"  // Argument `r2` jest kojarzony z `arg2`
     }
 }
+```
+Przykład komendy:
+```
+mov 254, reg[2]
+```
+Zostanie przetransformowane do:
+```
+CU r2 r1  n1
+01 00 10  11111110  
 ```
 ### Skok warunkowy
 ```jsonc
