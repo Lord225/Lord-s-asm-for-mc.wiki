@@ -343,11 +343,11 @@ Wartości komendy mogą korzystać ze składni pythona w celu definiowania bardz
     "r2":"arg1%32"  // Ustawienie "r2" na modulo 32 arg1
 }
 ```
-Wyrażenia muszą zwracać `int`, `None` lub wyrzucić wyjątek. `None` i wyjątek zawsze będą oznaczały błąd kompilacji z odpowiednim komunikatem. (chyba że wywoła się `ProfileError` lub zwróci się inną wartość niż `int` lub `None` - będzie to uznane zakomunikowane jako błąd profilu a nie kompilacji. Jeżeli wartość `int` będzie poza zakresem danego argumentu, zostanie również zwrócony błąd kompilacji z informacją który argument jest niepoprawny.  
+Wyrażenia muszą zwracać `int`, `None` lub wyrzucić wyjątek. `None` i wyjątek zawsze będą oznaczały błąd kompilacji z odpowiednim komunikatem. (chyba że wywoła się `ProfileLoadError` lub zwróci się inną wartość niż `int` lub `None` - będzie to uznane zakomunikowane jako błąd profilu a nie kompilacji. Jeżeli wartość `int` będzie poza zakresem danego argumentu, zostanie również zwrócony błąd kompilacji z informacją który argument jest niepoprawny.  
 
 W namespace'ie wyrażeń znajdują się:
 * Wszystkie zdefiniowane argumenty jako liczby (można się do nich odwoływać z użyciem ich nazwy np `arg1`)
-* Moduł `math`
+* Moduł `math` jako `math`
 
 ## Przykładowa definicja komendy
 ### Wpis do rejestru
