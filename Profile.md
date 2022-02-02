@@ -249,13 +249,13 @@ Miejsca w których mogą być argumenty oznacza się nawiasami wąsatymi `{` i `
 ```
 Dostępne typy to:
 
-* num - dowolna liczba, czyli na przykład `10`, `0xFF`, `0b1100` 
-* label - dowolna etykieta w programie (punkt do którego można skoczyć)
-* any_str - dowolny ciąg znaków (słowo)
-* offset_label - adres relatywny do dowolnej etykiety w programie (Etykieta wskazująca poprzednią komendę będzie miała wartość -1 a następną 1)
-* hex_num - liczba podana w systemie hexadecymalnym (Inne wartości oznaczają błąd)
-* bin_num - liczba podana w systemie binarnym (Inne wartości oznaczają błąd)
-* dec_num - liczba podana w systemie dziesiętym (Inne wartości oznaczają błąd)
+* `num` - dowolna liczba, czyli na przykład `10`, `0xFF`, `0b1100` 
+* `label` - dowolna etykieta w programie (punkt do którego można skoczyć)
+* `any_str` - dowolny ciąg znaków (słowo)
+* `offset_label` - adres relatywny do dowolnej etykiety w programie (Etykieta wskazująca poprzednią komendę będzie miała wartość -1 a następną 1)
+* `hex_num` - liczba podana w systemie hexadecymalnym (Inne wartości oznaczają błąd)
+* `bin_num` - liczba podana w systemie binarnym (Inne wartości oznaczają błąd)
+* `dec_num` - liczba podana w systemie dziesiętym (Inne wartości oznaczają błąd)
 
 
 Korzystając drugi raz z przykładu
