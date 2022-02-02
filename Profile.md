@@ -344,8 +344,7 @@ Wartości komendy mogą korzystać ze składni pythona w celu definiowania bardz
     "r2":"arg1%32"  // Ustawienie "r2" na modulo 32 arg1
 }
 ```
-Wyrażenia zawsze muszą zwracać int, None albo wywołać wyjątek. Inne wartości będą traktowane jako błąd w profilu. Można korzystać ze wszystkich funkcji
-pythona, biblioteka math zawsze będzie w przestrzeni nazw. 
+Wyrażenia muszą zwracać `int`, `None` lub wyrzucić wyjątek. `None` i wyjątek zawsze będą oznaczały błąd kompilacji z odpowiednim komunikatem. (chyba że wywoła się `ProfileError` lub zwróci się inną wartość niż `int` lub `None` - będzie to uznane zakomunikowane jako błąd profilu a nie kompilacji. Jeżeli wartość `int` będzie poza zakresem danego argumentu, zostanie również zwrócony błąd kompilacji z informacją który argument jest niepoprawny.  
 
 ## Przykładowa definicja komendy
 ### Wpis do rejestru
