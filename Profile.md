@@ -341,14 +341,16 @@ pythona, biblioteka math zawsze będzie w przestrzeni nazw.
     }
 }
 ```
-Przykład komendy:
+Przykładowo komenda
 ```
 mov 254, reg[2]
 ```
-Zostanie przetransformowane do:
+Zostanie przetransformowane do
 ```
 CU r2 r1  n1
-01 00 10  11111110  
+01 00 10  11111110
+       \         \__ arg1 (224)
+        \___________ arg2 (2)
 ```
 ### Skok warunkowy
 ```jsonc
@@ -364,6 +366,18 @@ CU r2 r1  n1
     }
 }
 ```
+Przykładowo komenda
+```
+mov 254, reg[2]
+```
+Zostanie przetransformowane do
+```
+CU r2 r1  n1
+01 00 10  11111110
+       \         \__ arg1 (224)
+        \___________ arg2 (2)
+```
+
 ### Przecięcie argumentu na dwie częsci
 Jeżeli chce się uzyskać efekt: `AAAAXXXXBBBB` gdzie `AAAAABBBB` to jeden, 9bitowy argument podany w dwóch miejscach należy użyć wyrażeń aby "zaznaczyć" odpowiednie bity:
 ```jsonc
