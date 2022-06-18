@@ -492,7 +492,7 @@ Process pozwala korzystać z pythona do generowania nowych argumentów. Na przyk
 ```
 Można się potem do nich odwoływać w `expansion`. Należy pamiętać że typ `token` to str więc trzeba go zamienić na int.
 
-### rekurancja
+### rekurencja
 Możesz definiować makra rekurencyjnie budując w `process` całe komendy. Przykładowo
 ```jsonc
 "rec rsh":{
@@ -507,9 +507,7 @@ Możesz definiować makra rekurencyjnie budując w `process` całe komendy. Przy
     ]
 }
 ```
-
-Rekurencyjnie definiuje operacje `rsh reg[{target}], {times} korzystając z przesunięcia o 1 w prawo.
-czyli
+Rekurencyjnie definiuje operacje `rsh reg[{target}], {times} korzystając z przesunięcia o 1 w prawo. I na przykład
 ```
 rsh reg[1], 3
 ```
@@ -519,29 +517,21 @@ rsh reg[1]
 rsh reg[1]
 rsh reg[1]
 ```
-Maro działa w taki sposób że:
-dla
+Maro działa według wzoru:
 ```
-rsh reg[1], N
+rsh reg[1], 1 -> rsh reg[1]
+
+rsh reg[1], N -> rsh reg[1]
+                 rsh reg[1], N-1
 ```
-Rozwija się do
-```
-rsh reg[1]
-rsh reg[1], N-1
-```
-a dla 
-```
-rsh reg[1], 1
-```
-Rozwija się do
-```
-rsh reg[1]
-```
-Cała magia dzieje się w linijce
+Cała magia dzieje się w linijce procesu w której druga komenda jest warunkowo wstawiana lub ignorowana, w zależności od wartości offsetu.
+Dla offset > 1 wstawiana jest komenda `rsh reg[{target}], {offset-1}` a dla innych pusta linijka (która jest ignorowana)
 ```py
-"process":{
-    "offset_next":"int(offset)-1 if int(offset) > 1 else None",
-    "command": "f'rsh reg[{target}], {offset_next}' if offset_next is not None else '' "
+{
+    "process":{
+        "offset_next":"int(offset)-1 if int(offset) > 1 else None",
+        "command": "f'rsh reg[{target}], {offset_next}' if offset_next is not None else '' "
+    }
 }
 ```
 która po wyjustowaniu wygląda tak:
