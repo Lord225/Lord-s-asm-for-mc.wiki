@@ -15,7 +15,8 @@ Pola profilu wyglądają następująco
 
         "DEFINES":[], // Definicje dodawane do programu
         "KEYWORDS": [], // Oczekiwane punkty wejściowe
-        "COMMANDS": {} // Lista Komend (patrz niżej)
+        "COMMANDS": {}, // Lista Komend (patrz niżej)
+        "MACROS":{} // Lista Makr (patrz niżej)
 }
 ```
 Pierwsze 3 pola to są po ciągi znaków. Mogą być równe przykładowo `LorDOS_3`, `LorDOS`, `Lord225`. Są używane jedynie do generowania komunikatów.
@@ -251,11 +252,12 @@ Dostępne typy to:
 
 * `num` - dowolna liczba, czyli na przykład `10`, `0xFF`, `0b1100` 
 * `label` - dowolna etykieta w programie (punkt do którego można skoczyć)
-* `any_str` - dowolny ciąg znaków (słowo)
+* `token` - dowolny ciąg znaków (jeden token na przykład `Hello_World`)
 * `offset_label` - adres relatywny do dowolnej etykiety w programie (Etykieta wskazująca poprzednią komendę będzie miała wartość -1 a następną 1)
 * `hex_num` - liczba podana w systemie hexadecymalnym (Inne wartości oznaczają błąd)
 * `bin_num` - liczba podana w systemie binarnym (Inne wartości oznaczają błąd)
 * `dec_num` - liczba podana w systemie dziesiętym (Inne wartości oznaczają błąd)
+* `string` - dowolny string (Pomiędzy zamknięty w `"`, na przykład `"Hello World"`)
 
 
 Korzystając drugi raz z przykładu
@@ -449,3 +451,88 @@ Wygeneruje
      \    \______ X (1)
       \__________ A (341>>5 = 10)
 ```
+## Makra
+Opcjonalne makra pozwalają na definiowanie makr wyglądających jak komendy.
+```jsonc
+"MACROS":{
+    "jne macro":{
+        "pattern": "",  // Pattern (taki sam jak przy komendach) 
+        "process":{},   // Generowanie argumentów
+        "expansion":[]  // rozwinięcie makra
+     }
+}
+```
+Każde makro składa się z 3 pól
+* pattern - Patternmatching dla danego makra
+* process - Ewentualna definicja nowych argumentów z użyciem `pythona`
+* expansion - Lista nowych linijek do sformatowania i wstawienia zamiast makra
+
+### pattern
+Przy makrach zaleca się korzystanie z argumentów w postaci `token` 
+```jsonc
+"pattern": "jne reg[{src:token}], reg[{dst:token}], {jmp:token}",
+```
+Wygenerowane argumenty (W tym przypadku **src**, **dst** i **jmp** mogą być wykorzystane w `process` i `expansion`
+
+### expansion
+Expansion to lista linijek które mają zostać podstawione pod marko. Do formatowania używa się składni pythona więc symboli `{` i `}`
+```jsonc
+"expansion":[
+    "cmp reg[{src}], reg[{dst}]",
+    "jz {jmp}"
+]
+```
+### process
+Process pozwala korzystać z pythona do generowania nowych argumentów. Na przykład
+```jsonc
+process:{
+    "src_plus_1":"src+1",  // Oblicz src + 1 
+    "buf":"list(set(range(15))-{int(dst), int(src), 0, 14, 15})[0]" // Znajdź dowolną wartość różną od dst, src 0, 14 i 15
+}
+```
+Można się potem do nich odwoływać w `expansion`. Należy pamiętać że typ `token` to str więc trzeba go zamienić na int.
+
+Przykładowe, gotowe makra
+```jsonc
+"MACROS":{
+    "jne macro":{
+        "pattern": "jne reg[{r1:token}], reg[{r2:token}], {jmp:token}",
+        "process":{},
+        "expansion":[
+            "cmp reg[{r1}], reg[{r2}]",
+            "jz {jmp}"
+        ]
+    },
+    "disp mov macro":{
+        "pattern": "mov reg[{dst:token}], ram[reg[{ptr:token}] + {offset:token}",
+        "process":{
+             "buf":"list(set(range(15))-{int(dst), int(ptr), 0, 14, 15})[0]" // Dowolny rejestr różny od ptr, dst 0, 14 i 15.
+        },
+        "expansion":[
+            "push reg[{buf}]",
+            "add reg[{buf}], reg[{ptr}], {offset}",
+            "mov reg[{dst}], ram[reg[{buf}]]
+            "pop reg[{buf}]
+        ]
+    }
+}
+```
+Te makra mogą rozwinąć komendy:
+```
+jne reg[1], reg[2], JUMP
+mov reg[1], ram[reg[2] + 2]
+```
+do
+```
+// jne reg[1], reg[2], JUMP
+cmp reg[1], reg[2] // Wykonało podstawienie
+jz JUMP
+
+// mov reg[1], ram[reg[2] + 2]
+push reg[3]    // Wybrało rejestr 3 bo to pierwsza wartość różna od 0, 1, 2, 14 i 15
+add reg[3], reg[2], 2
+mov reg[1], ram[reg[3]]
+pop reg[3]
+```
+
+
