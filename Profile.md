@@ -536,9 +536,9 @@ Dla offset > 1 wstawiana jest komenda `rsh reg[{target}], {offset-1}` a dla inny
 ```
 która po wyjustowaniu wygląda tak:
 ```py
-nextoffset = int(offset)-1 if int(offset) > 1 else None
-if nextoffset is not None:
-    return f'rsh reg[{target}], {nextoffset}'
+offset_next= int(offset)-1 if int(offset) > 1 else None
+if offset_next is not None:
+    return f'rsh reg[{target}], {offset_next}'
 else:
     return ''
 ```
