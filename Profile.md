@@ -540,14 +540,14 @@ rsh reg[1]
 Cała magia dzieje się w linijce
 ```py
 "process":{
-    "offset_next":"int(offset)-1 if int(offset) >= 1 else 0",
-    "command": "f'rsh reg[{target}], {offset_next}' if offset_next != 0 else '' "
+    "offset_next":"int(offset)-1 if int(offset) > 1 else None",
+    "command": "f'rsh reg[{target}], {offset_next}' if offset_next is not None else '' "
 }
 ```
 która po wyjustowaniu wygląda tak:
 ```py
-nextoffset = int(offset)-1 if int(offset) >= 1 else 0
-if nextoffset != 0:
+nextoffset = int(offset)-1 if int(offset) > 1 else None
+if nextoffset is not None:
     return f'rsh reg[{target}], {nextoffset}'
 else:
     return ''
@@ -580,8 +580,8 @@ Przykładowe, gotowe makra
     "rec rsh":{
         "pattern": "rsh reg[{target:token}], {offset:token}",
         "process":{
-            "offset_next":"int(offset)-1 if int(offset) >= 1 else 0",
-            "command": "f'rsh reg[{target}], {offset_next}' if offset_next != 0 else '' "
+            "offset_next":"int(offset)-1 if int(offset) > 1 else None",
+            "command": "f'rsh reg[{target}], {offset_next}' if offset_next is not None else ''"
         },
         "expansion":[
             "shr reg[{target}], reg[{target}], 1",
