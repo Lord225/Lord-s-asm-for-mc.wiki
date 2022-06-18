@@ -485,7 +485,7 @@ Expansion to lista linijek które mają zostać podstawione pod marko. Do format
 ### process
 Process pozwala korzystać z pythona do generowania nowych argumentów. Na przykład
 ```jsonc
-process:{
+"process":{
     "src_plus_1":"src+1",  // Oblicz src + 1 
     "buf":"list(set(range(15))-{int(dst), int(src), 0, 14, 15})[0]" // Znajdź dowolną wartość różną od dst, src 0, 14 i 15
 }
@@ -573,6 +573,17 @@ Przykładowe, gotowe makra
             "mov reg[{dst}], ram[reg[{buf}]],
             "pop reg[{buf}]
         ]
+    },
+    "rec rsh":{
+        "pattern": "rsh reg[{target:token}], {offset:token}",
+        "process":{
+            "offset_next":"int(offset)-1 if int(offset) >= 1 else 0",
+            "command": "f'rsh reg[{target}], ' + str(int(offset)-1 if int(offset) >= 1 else 0) if (int(offset)-1 if int(offset) >= 1 else 0) != 0 else '' "
+        },
+        "expansion":[
+            "rsh reg[{target}]",
+            "{command}"
+        ]
     }
 }
 ```
@@ -580,6 +591,7 @@ Te makra mogą rozwinąć komendy:
 ```
 jne reg[1], reg[2], JUMP
 mov reg[1], ram[reg[2] + 2]
+rsh reg[2], 5
 ```
 do
 ```
@@ -592,6 +604,13 @@ push reg[3]    // Wybrało rejestr 3 bo to pierwsza wartość różna od 0, 1, 2
 add reg[3], reg[2], 2
 mov reg[1], ram[reg[3]]
 pop reg[3]
+
+// rsh reg[2], 5
+rsh reg[2]
+rsh reg[2]
+rsh reg[2]
+rsh reg[2]
+rsh reg[2]
 ```
 
 
