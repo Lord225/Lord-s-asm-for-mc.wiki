@@ -539,7 +539,7 @@ rsh reg[1]
 ```
 Cała magia dzieje się w linijce
 ```py
-rsh reg[{target}], ' + str(int(offset)-1 if int(offset) >= 1 else 0) if (int(offset)-1 if int(offset) >= 1 else 0) != 0 else ''
+'rsh reg[{target}], ' + str(int(offset)-1 if int(offset) >= 1 else 0) if (int(offset)-1 if int(offset) >= 1 else 0) != 0 else ''
 ```
 która po wyjustowaniu wygląda tak:
 ```py
