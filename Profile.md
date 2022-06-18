@@ -492,6 +492,65 @@ process:{
 ```
 Można się potem do nich odwoływać w `expansion`. Należy pamiętać że typ `token` to str więc trzeba go zamienić na int.
 
+### rekurancja
+Możesz definiować makra rekurencyjnie budując w `process` całe komendy. Przykładowo
+```
+"rec rsh":{
+    "pattern": "rsh reg[{target:token}], {offset:token}",
+    "process":{
+        "offset_next":"int(offset)-1 if int(offset) >= 1 else 0",
+        "command": "f'rsh reg[{target}], ' + str(int(offset)-1 if int(offset) >= 1 else 0) if (int(offset)-1 if int(offset) >= 1 else 0) != 0 else '' "
+    },
+    "expansion":[
+        "rsh reg[{target}]",
+        "{command}"
+    ]
+}
+```
+
+Rekurencyjnie definiuje operacje `rsh reg[{target}], {times} korzystając z przesunięcia o 1 w prawo.
+czyli
+```
+rsh reg[1], 3
+```
+zostanie rozwinięte do
+```
+rsh reg[1]
+rsh reg[1]
+rsh reg[1]
+```
+Maro działa w taki sposób że:
+dla
+```
+rsh reg[1], N
+```
+Rozwija się do
+```
+rsh reg[1]
+rsh reg[1], N-1
+```
+a dla 
+```
+rsh reg[1], 1
+```
+Rozwija się do
+```
+rsh reg[1]
+```
+Cała magia dzieje się w linijce
+```py
+rsh reg[{target}], ' + str(int(offset)-1 if int(offset) >= 1 else 0) if (int(offset)-1 if int(offset) >= 1 else 0) != 0 else ''
+```
+która po wyjustowaniu wygląda tak:
+```py
+nextoffset = int(offset)-1 if int(offset) >= 1 else 0
+if nextoffset != 0:
+    return f'rsh reg[{target}], {nextoffset}'
+else:
+    return ''
+```
+
+### Gotowce
 Przykładowe, gotowe makra
 ```jsonc
 "MACROS":{
