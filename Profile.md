@@ -494,7 +494,7 @@ Można się potem do nich odwoływać w `expansion`. Należy pamiętać że typ 
 
 ### rekurancja
 Możesz definiować makra rekurencyjnie budując w `process` całe komendy. Przykładowo
-```
+```jsonc
 "rec rsh":{
     "pattern": "rsh reg[{target:token}], {offset:token}",
     "process":{
@@ -570,7 +570,7 @@ Przykładowe, gotowe makra
         "expansion":[
             "push reg[{buf}]",
             "add reg[{buf}], reg[{ptr}], {offset}",
-            "mov reg[{dst}], ram[reg[{buf}]]
+            "mov reg[{dst}], ram[reg[{buf}]],
             "pop reg[{buf}]
         ]
     }
