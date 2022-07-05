@@ -12,7 +12,8 @@ Pola profilu wyglądają następująco
         "ARGUMENTS":{"variants":{}}, // Budowa romu z jego wariantami (patrz niżej)
         "ADRESSING":{}, // Metoda mapowania pamięci
         "SCHEMATIC":{}, // Sposób budowania schematiców.
-
+        
+        "FILL":"" // Komenda używana do wypełnienia luk w adresach (wartość domylśna)
         "DEFINES":[], // Definicje dodawane do programu
         "KEYWORDS": [], // Oczekiwane punkty wejściowe
         "COMMANDS": {}, // Lista Komend (patrz niżej)
