@@ -22,14 +22,13 @@ Domyślnie `output/compiled_{CORE_NAME}.txt` lub `output/compiled_{CORE_NAME}.sc
 
 ## -s --save
 Sposób zapisu
-* `dec` - Zapisz w pliku tekstowym, koduj dziesiętnie
 * `pad` - Zapisz w pliku tekstowym, koduj jako liczby dwójkowe wyrównane do bajtu (`00000000`)
 * `bin` - Zapisz w pliku tekstowym, koduj jako liczby dwójkowe wyrównane do argumentu
-* `py`  - Zapisz w pliku tekstowym, jako json (z metadanymi)
-* `raw` - Zapisz w pliku tekstowym, koduj hexadecymalnie, wyrównaj do bajta (`ff ff ff ff`)
+* `pip`  - Forwarduj jako json (z metadanymi) na stdio
+* `hex` - Zapisz w pliku tekstowym, koduj hexadecymalnie, wyrównaj do bajta (`ff ff ff ff`)
 * `schem` - Zapisz w pliku `.schem`, używając specjalnego parsera.
 
-Domyślnie: None (Nie wykona zapisu), Polecane: `pad`, `raw`, `schem`
+Domyślnie: pip
 ## -c --comments
 Jeżeli plik ma zostać zapisany, czy na końcu każdej linijki mają być załączone komentarze z komendami assemblera.
 Na przykład:
