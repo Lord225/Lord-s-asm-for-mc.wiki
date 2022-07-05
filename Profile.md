@@ -153,12 +153,15 @@ Każdy argument musi mieć zdefiniowany rozmiar. Kolejność argumentów definiu
 Definicje zostaną dołączone po załadowaniu pliku i użyte przez preprocesor. Keywordy są używane do definiowania `entry point`'ów w danym procesorze.
 ```jsonc
 "DEFINES":[
-    "__MY_DEF_1__"
+    "__MY_DEF_1__",
+    ["SP", "15"],  
 ],
-"KEYWORDS":[
-    "CORE0",
-    "CORE1"
-],
+"KEYWORDS":{
+    "CORE0":{
+        "offset":0, // Adres "pierwszej" komendy
+        "write":0   // Offset zapisu 
+    }
+}
 ```
 ## Adressing
 W polu `ADRESSING` określa się sposób adresowania pamięci programu.
