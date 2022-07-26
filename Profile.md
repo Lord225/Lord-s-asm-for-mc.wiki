@@ -317,11 +317,11 @@ Wartości komendy mogą korzystać ze składni pythona w celu definiowania bardz
     "r2":"arg1%32"  // Ustawienie "r2" na modulo 32 arg1
 }
 ```
-Wyrażenia muszą zwracać `int`, `None` lub wyrzucić wyjątek. `None` i wyjątek zawsze będą oznaczały błąd kompilacji z odpowiednim komunikatem. (chyba że wywoła się `ProfileLoadError` lub zwróci się inną wartość niż `int` lub `None` - będzie to uznane zakomunikowane jako błąd profilu a nie kompilacji. Jeżeli wartość `int` będzie poza zakresem danego argumentu, zostanie również zwrócony błąd kompilacji z informacją który argument jest niepoprawny.  
+Wyrażenia muszą zwracać `int`, `None` lub wyrzucić wyjątek. `None` i wyjątek zawsze będą oznaczały błąd kompilacji z odpowiednim komunikatem. (chyba że wywoła się `ProfileLoadError` lub zwróci się inną wartość niż `int` lub `None` - będzie to uznane zakomunikowane jako krytyczny błąd profilu a nie kompilacji. Jeżeli wartość `int` będzie poza zakresem danego argumentu, zostanie również zwrócony błąd kompilacji z informacją który argument jest niepoprawny. Można zwrócić custom-owy błąd zwracając wyjątek z komunikatem.
 
 W namespace'ie wyrażeń znajdują się:
 * Wszystkie zdefiniowane argumenty jako liczby (można się do nich odwoływać z użyciem ich nazwy np `arg1`)
-* Moduł `math` jako `math`
+* Moduł `math`, `random` i `hashlib`
 
 ## Przykładowa definicja komendy
 ### Wpis do rejestru
@@ -347,8 +347,10 @@ Wygeneruje
 ```
 CU   r2 r1  n1
 0001 00 10  11111110
-          \         \__ arg1 (224)
-           \___________ arg2 (2)
+   \   \  \         \__ arg1 (224)
+    \   \  \___________ arg2 (2)
+     \   \_____________ 0 
+      \________________ 1
 ```
 ### Skok warunkowy
 ```jsonc
@@ -379,20 +381,20 @@ CU   r2 r1  n1
          \____________ arg2 (2)
 ```
 
-### Przecięcie argumentu na dwie częsci
-Jeżeli chce się uzyskać efekt: `AAAAXXXXBBBB` gdzie `AAAAABBBB` to jeden, 9bitowy argument podany w dwóch miejscach należy użyć wyrażeń aby "zaznaczyć" odpowiednie bity:
+### Przykład użycia generatywnych argumentów
+Jeżeli chce się uzyskać efekt 'przecięcia' jednego 9 bitowego argumentu na dwie części na przykład w układzie `AAAAXXXXBBBB` gdzie `AAAAABBBB` to jeden, 9bitowy argument podany w dwóch miejscach a XXXX to 4 bitowy argument który musi być pomiędzy. Należy użyć wyrażeń aby "zaznaczyć" odpowiednie bity.
 ```jsonc
 "ARGUMENTS":{
     "variants":{
         "splited":{
             "A":{
-                "size":4
+                "size":4 // 4 starsze bity pierwszego argumentu (9-cio bitowego)
             },
             "X":{
-                "size":4
+                "size":4 // 4 bity argumentu drugiego (X)
             },
             "B":{
-                "size":5
+                "size":5 // 5 młodszych bitów pierwszego argumentu (9-cio bitowego)
             }
         }
     }
@@ -440,7 +442,8 @@ Każde makro składa się z 3 pól
 * expansion - Lista nowych linijek do sformatowania i wstawienia zamiast makra
 
 ### pattern
-Przy makrach zaleca się korzystanie z argumentów w postaci `token` 
+Przy makrach można używać argumentów w postaci `token`. Nie jest to warunek ale ułatwia pracę. Dodatkowo użycie innych typów argumentów zamieni wartość
+na int'a a to nie zawsze może działać po ekspansji.  
 ```jsonc
 "pattern": "jne reg[{src:token}], reg[{dst:token}], {jmp:token}",
 ```
@@ -577,7 +580,12 @@ rsh reg[2]
 rsh reg[2]
 rsh reg[2]
 ```
-
+## Fill
+Pole fill to string który powinien zawierać domyślną wartość jednego adresu. Musi to być komenda/makro na przykład
+```jsonc
+"FILL:"nop",
+```
+Należy pamiętać by podana komenda posiadała długość dokładnie jednej adresowalnej komórki.
 ## Emulator
 Pole `emulator`przyjmuje `null` jeżeli emulator nie jest dostępny
 ```jsonc
