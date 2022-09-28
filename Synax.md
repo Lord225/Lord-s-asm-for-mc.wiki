@@ -1,7 +1,7 @@
 # Budowa języka:
 Podstawowy program musi definiować użyty profil i punkt wejściowy
 ```c
-#profile pm1.jsonc // pm1 wymaga jednego punktu wejściowego - CORE0
+#profile pm1 // pm1 wymaga jednego punktu wejściowego - CORE0
 
 .CORE0
     nop 
