@@ -21,6 +21,10 @@ Przykładowo aby używać profilu pm1.jsonc należy wpisać:
 ```c
 #profile pm1.jsonc
 ```
+Jeżeli profil jest zdefiniowany w folderze można pominąć `.jsonc`
+```
+#profile pm1
+```
 ### Init
 Komenda `#init` służy do dodawania ustawień do programu
 Przykładowo linijka
