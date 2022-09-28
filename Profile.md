@@ -1,3 +1,12 @@
+# Organizacja
+Profile można definiować jako standalone `.json`/`.jsonc` albo jako folder
+```
+nazwa_profilu 
+   nazwa_profilu.jsonc
+   emulator.py
+   * inne pliki związane z profilem *
+```
+W przypadku folderu przy używaniu `#profile` należy podać jedynie nazwę folderu. Przy `json` należy dodać rozszerzenie.
 # JSON
 Pola profilu wyglądają następująco
 ```jsonc
