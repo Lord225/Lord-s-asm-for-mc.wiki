@@ -157,7 +157,8 @@ Struktura `#ifdef`, `#else`, `#endif` działa tak samo jak w C/C++
 ```
 ### Makra
 (Funkcjonalność rzadko używana - jeżeli chcesz używać makr, preferowałbym użycie makr w profilach. 
-Posiadają znacznie wygodniejszą składnie, są szybsze i przeźroczyste dla programisty, to narzędzie może służyć przy bardzo pecyficznym, p) 
+Posiadają znacznie wygodniejszą składnie, są szybsze i przeźroczyste dla programisty, to narzędzie może służyć przy 
+bardzo specyficznym kodzie który ogólnie nie jest potrzebny) 
 Makra działają jak definicje ale przyjmują argumenty.
 Struktura makra wygląda następująco:
 ```asm
@@ -185,3 +186,4 @@ xor reg[1], reg[2]
 mov reg[2],  ram[OUTER_COUNTER]
 mov 15, reg[3]
 ```
+Pamiętaj że niektóre komendy mogą być w rzeczywistości `makrem` zdefiniowanym w profilu i mogą zajmować wiele linijek po rozwinięciu
