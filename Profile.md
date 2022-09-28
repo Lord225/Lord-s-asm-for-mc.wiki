@@ -13,7 +13,7 @@ Pola profilu wyglądają następująco
         "ADRESSING":{}, // Metoda mapowania pamięci
         "SCHEMATIC":{}, // Sposób budowania schematiców.
         
-        "FILL":"" // Komenda używana do wypełnienia luk w adresach (wartość domylśna)
+        "FILL":"", // Komenda używana do wypełnienia luk w adresach (wartość domylśna)
         "DEFINES":[], // Definicje dodawane do programu
         "KEYWORDS": [], // Oczekiwane punkty wejściowe
         "COMMANDS": {}, // Lista Komend (patrz niżej)
@@ -201,7 +201,7 @@ Offset określa przesunięcie finalnego adresu
 ```
 
 ## Komendy
-W polu `COMMANDS` definiuje się komendy dostępne dla procesora. Podstawowa struktura definicji komendy wygląda następująco
+W polu `COMMANDS` definiuje się komendy dostępne dla procesora. Przykładowa definicja operacji:
 ```jsonc
 "nop":    // Nazwa komendy, dowolna, Na nic nie wpływa
 {
@@ -216,9 +216,13 @@ Przykładowa komenda wygląda następująco
 ```
 mov {arg1:num}, reg[{arg2:num}]
 ```
-Miejsca w których mogą być argumenty oznacza się nawiasami wąsatymi `{` i `}`, podając unikatową nazwę pomiędzy i typ argumentu rozdzielając je znakiem `:` na przykład argument o nazwie `argument1` i typowi liczbowemu definiuje się następująco:
+Miejsca w których mają znajdować się argumenty trzeba oznaczyć `{` i `}`, podając nazwę i typ argumentu rozdzielając je znakiem `:`.
 ```
-{argument1:num}
+{<NAZWA_ARGUMENTU>:<TYP>}
+```
+Przykładowo argument z nazwą `arg1` i typem `num`
+```
+{arg1:num}
 ```
 Dostępne typy to:
 
@@ -231,12 +235,11 @@ Dostępne typy to:
 * `dec_num` - liczba podana w systemie dziesiętym (Inne wartości oznaczają błąd)
 * `string` - dowolny string (Pomiędzy zamknięty w `"`, na przykład `"Hello World"`)
 
-
 Korzystając drugi raz z przykładu
 ```
 mov {arg1:num}, reg[{arg2:num}]
 ```
-Komenda wyżej posiada dwa argumenty: `arg1`, typu liczbowego po mov i przed przecinkiem, i `arg2` też typu liczbowego między `[` a `]`
+Komenda wyżej posiada dwa argumenty: `arg1`, typu `num`(dowolna liczba) i `arg2` też typu liczbowego między `[` a `]`
 
 Komenda wyżej zostanie zinterpretowana jako:
 * Ciąg znaków `mov`
@@ -309,12 +312,12 @@ Możliwe wartości:
 * `str` - Zostanie ustawiona na wyrażenie podane w stringu
 
 Wartości komendy mogą korzystać ze składni pythona w celu definiowania bardziej złożonych relacji: input->output. Na przykład:
-```
+```jsonc
 "bin":
 {
     "CU":0,
     "r1":"2*arg2+1", // Ustawienie "r1" na arg2*2 + 1
-    "r2":"arg1%32"  // Ustawienie "r2" na modulo 32 arg1
+    "r2":"arg1%32"   // Ustawienie "r2" na modulo 32 arg1
 }
 ```
 Wyrażenia muszą zwracać `int`, `None` lub wyrzucić wyjątek. `None` i wyjątek zawsze będą oznaczały błąd kompilacji z odpowiednim komunikatem. (chyba że wywoła się `ProfileLoadError` lub zwróci się inną wartość niż `int` lub `None` - będzie to uznane zakomunikowane jako krytyczny błąd profilu a nie kompilacji. Jeżeli wartość `int` będzie poza zakresem danego argumentu, zostanie również zwrócony błąd kompilacji z informacją który argument jest niepoprawny. Można zwrócić custom-owy błąd zwracając wyjątek z komunikatem.
@@ -503,7 +506,7 @@ Cała magia dzieje się w linijce procesu w której druga komenda jest warunkowo
 Dla offset > 1 wstawiana jest komenda `rsh reg[{target}], {offset-1}` a dla innych pusta linijka (która jest ignorowana)
 ```py
 {
-    "process":{
+    "process": {
         "offset_next":"int(offset)-1 if int(offset) > 1 else None",
         "command": "f'rsh reg[{target}], {offset_next}' if offset_next is not None else '' "
     }
@@ -511,7 +514,7 @@ Dla offset > 1 wstawiana jest komenda `rsh reg[{target}], {offset-1}` a dla inny
 ```
 która po wyjustowaniu wygląda tak:
 ```py
-offset_next= int(offset)-1 if int(offset) > 1 else None
+offset_next = int(offset)-1 if int(offset) > 1 else None
 if offset_next is not None:
     return f'rsh reg[{target}], {offset_next}'
 else:
@@ -538,8 +541,8 @@ Przykładowe, gotowe makra
         "expansion":[
             "push reg[{buf}]",
             "add reg[{buf}], reg[{ptr}], {offset}",
-            "mov reg[{dst}], ram[reg[{buf}]],
-            "pop reg[{buf}]
+            "mov reg[{dst}], ram[reg[{buf}]]",
+            "pop reg[{buf}]"
         ]
     },
     "rec rsh":{
@@ -583,7 +586,7 @@ rsh reg[2]
 ## Fill
 Pole fill to string który powinien zawierać domyślną wartość jednego adresu. Musi to być komenda/makro na przykład
 ```jsonc
-"FILL:"nop",
+"FILL":"nop",
 ```
 Należy pamiętać by podana komenda posiadała długość dokładnie jednej adresowalnej komórki.
 ## Emulator
