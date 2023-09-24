@@ -3,6 +3,7 @@ Profile można definiować jako standalone `.json`/`.jsonc` albo jako folder
 ```
 nazwa_profilu 
    nazwa_profilu.jsonc
+   init.lor
    emulator.py
    * inne pliki związane z profilem *
 ```
