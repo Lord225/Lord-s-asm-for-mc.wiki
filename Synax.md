@@ -10,6 +10,12 @@ Podstawowy program musi definiować użyty profil i punkt wejściowy
 * `.CORE0` - To punkt wejściowy, definicja sekcji
 * `nop` - Kod programu
 
+Profilem może być również link do git'a
+```
+#profil "https://github.com/Lord225/potados.git"
+```
+Wtedy automatycznie sklonuje repo i zapisze w folderze `profiles`
+
 ## Konfiguracja programu
 Program może być konfigurowany przez wbudowane dyrektywy
 ### Profile
