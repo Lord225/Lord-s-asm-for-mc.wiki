@@ -10,12 +10,6 @@ Podstawowy program musi definiować użyty profil i punkt wejściowy
 * `.CORE0` - To punkt wejściowy, definicja sekcji
 * `nop` - Kod programu
 
-Profilem może być również link do git'a
-```
-#profil "https://github.com/Lord225/potados.git"
-```
-Wtedy automatycznie sklonuje repo i zapisze w folderze `profiles`
-
 ## Konfiguracja programu
 Program może być konfigurowany przez wbudowane dyrektywy
 ### Profile
@@ -31,6 +25,14 @@ Jeżeli profil jest zdefiniowany w folderze można pominąć `.jsonc`
 ```
 #profile pm1
 ```
+Profilem może być również link do git'a
+```
+#profil "https://github.com/Lord225/potados.git"
+```
+Wtedy automatycznie sklonuje repo i zapisze w folderze `profiles`
+
+Program ogląda się za profilami w głównym repo i w aktualnie otworzonym folderze, podkatalogu `profiles` (`./profiles`)
+
 ### Init
 Komenda `#init` służy do dodawania ustawień do programu
 Przykładowo linijka
